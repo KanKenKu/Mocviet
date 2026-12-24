@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mộc Việt — Một chiếc ghim, hai cách chạm.</title>
-    <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo: Cormorant Garamond, Playfair Display, Dancing Script & Be Vietnam Pro -->
+    <!-- Google Fonts hỗ trợ tiếng Việt: Playfair Display, Lora, Dancing Script & Be Vietnam Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -15,19 +15,16 @@
             theme: {
                 extend: {
                     colors: {
-                        paper: '#F9F6F0',
-                        paperWarm: '#F2ECE1',
-                        crimson: '#6B1D1D',
-                        crimsonDark: '#521414',
-                        ink: '#241E1A',
-                        muted: '#685F5B',
-                        borderBeige: '#DFD6C7',
-                        bamboo: '#2E5A44',
-                        lotus: '#9E4760',
-                        sunset: '#B85D3B'
+                        // Bảng màu Mocha Elegance (Nâu mocha – be sữa – vàng nhạt)
+                        cream: '#F5EFE6',       // Nền chính (Be sáng / vàng nhạt)
+                        latte: '#E6D8C3',       // Nền phụ / thẻ nổi (Be sữa)
+                        sand: '#C4A98C',        // Điểm nhấn phụ / viền (Cát mocha)
+                        mocha: '#8B6F52',       // Màu trung tính / phụ (Nâu mocha vừa)
+                        espresso: '#4A3728',    // Màu chữ chính / nền tối / nút bấm chính (Nâu mocha đậm)
+                        espressoDark: '#36271C' // Hover tối hơn
                     },
                     fontFamily: {
-                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        serif: ['"Playfair Display"', '"Lora"', 'serif'],
                         sans: ['"Be Vietnam Pro"', 'sans-serif'],
                         calligraphy: ['"Dancing Script"', 'cursive'],
                     }
@@ -37,26 +34,26 @@
     </script>
     <style>
         body {
-            background-color: #F9F6F0;
-            color: #241E1A;
+            background-color: #F5EFE6;
+            color: #4A3728;
             font-family: 'Be Vietnam Pro', sans-serif;
             overflow-x: hidden;
         }
-        /* Hiệu ứng vân giấy dó nhẹ */
-        .paper-bg {
-            background-color: #F9F6F0;
-            background-image: 
-                radial-gradient(rgba(107, 29, 29, 0.035) 1px, transparent 0),
-                radial-gradient(rgba(36, 30, 26, 0.025) 1px, transparent 0);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
+        /* Hiệu ứng vân giấy dó mộc mạc trên nền vàng nhạt / be sáng */
+        .paper-texture {
+            background-color: #F5EFE6;
+            background-image:
+                radial-gradient(rgba(74, 55, 40, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(139, 111, 82, 0.035) 1px, transparent 0);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
         }
-        /* Hòa trộn nền trắng logo vào nền giấy dó kem ấm tự nhiên */
+        /* Hòa trộn tự nhiên nền trắng của logo gốc MV vào nền be sáng */
         .logo-blend {
             mix-blend-mode: multiply;
             filter: contrast(1.06);
         }
-        /* Hiệu ứng lật thẻ 3D cho khu vực Hai Cách Chạm */
+        /* Hiệu ứng lật thẻ 3D xem 2 mặt ghim sách (không có âm thanh) */
         .perspective-1200 {
             perspective: 1200px;
         }
@@ -64,7 +61,7 @@
             position: relative;
             width: 100%;
             height: 100%;
-            transition: transform 0.85s cubic-bezier(0.34, 1.36, 0.64, 1);
+            transition: transform 0.8s cubic-bezier(0.34, 1.36, 0.64, 1);
             transform-style: preserve-3d;
         }
         .flip-card-inner.is-flipped {
@@ -76,14 +73,14 @@
             height: 100%;
             -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 22px 45px -12px rgba(36, 30, 26, 0.25);
+            box-shadow: 0 20px 40px -12px rgba(74, 55, 40, 0.22);
         }
         .flip-card-back {
             transform: rotateY(180deg);
         }
-        /* Cắt chính xác nửa trái (mặt trước) và nửa phải (mặt sau) từ ảnh thiết kế 2 mặt song song */
+        /* Cắt mặt trước / mặt sau từ ảnh thiết kế 2 mặt song song */
         .dual-side-front {
             width: 204%;
             max-width: none;
@@ -99,286 +96,156 @@
             object-position: right center;
             margin-left: -104%;
         }
-        /* Sóng âm thanh chuyển động khi nghe thử */
-        @keyframes soundWave {
-            0%, 100% { height: 6px; }
-            50% { height: 22px; }
-        }
-        .wave-bar {
-            animation: soundWave 1.1s ease-in-out infinite;
-        }
-        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
-        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
-        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
-        .wave-bar:nth-child(5) { animation-delay: 0.2s; }
-        /* Custom scrollbar */
+        /* Thanh cuộn tinh tế theo tông Mocha Elegance */
         ::-webkit-scrollbar { width: 7px; }
-        ::-webkit-scrollbar-track { background: #F9F6F0; }
-        ::-webkit-scrollbar-thumb { background: #CFC3B2; border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: #6B1D1D; }
+        ::-webkit-scrollbar-track { background: #F5EFE6; }
+        ::-webkit-scrollbar-thumb { background: #C4A98C; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4A3728; }
+        /* Hiệu ứng mở/đóng accordion FAQ */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
     </style>
 </head>
-<body class="paper-bg antialiased selection:bg-crimson selection:text-paper">
+<body class="paper-texture antialiased selection:bg-espresso selection:text-cream">
 
-    <!-- ==================== HEADER / THANH ĐIỀU HƯỚNG ==================== -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-paper/92 backdrop-blur-md border-b border-borderBeige/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
-            <!-- Logo MV thật & Tên thương hiệu -->
-            <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <div class="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center bg-paper shrink-0">
+    <!-- ==================== 1. HEADER CỐ ĐỊNH ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-3">
+            <!-- Logo MV + Chữ Mộc Việt -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden flex items-center justify-center bg-cream shrink-0">
                     <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true"
                          alt="Logo Mộc Việt MV"
-                         onerror="this.src='https://placehold.co/120x120/F9F6F0/6B1D1D?text=MV'"
-                         class="w-full h-full object-contain scale-125 logo-blend transition-transform duration-500 group-hover:scale-135">
+                         onerror="this.src='https://placehold.co/120x120/F5EFE6/4A3728?text=MV'"
+                         class="w-full h-full object-contain scale-125 logo-blend transition-transform duration-300 group-hover:scale-135">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-serif text-2xl font-bold tracking-[0.14em] text-ink uppercase leading-none">Mộc Việt</span>
-                    <span class="text-[10px] tracking-[0.2em] text-muted uppercase mt-1">Thủ công &amp; Văn chương</span>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.12em] text-espresso uppercase leading-none">Mộc Việt</span>
+                    <span class="text-[10px] tracking-[0.18em] text-mocha uppercase mt-1 hidden sm:block">Ghim sách văn học Việt</span>
                 </div>
             </a>
 
-            <!-- Menu điều hướng Desktop -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/85">
-                <a href="#triet-ly" class="hover:text-crimson transition-colors py-2">Triết lý</a>
-                <a href="#trai-nghiem" class="hover:text-crimson transition-colors py-2">Chạm thử 3D</a>
-                <a href="#bo-suu-tap" class="hover:text-crimson transition-colors py-2">Bộ sưu tập (20k)</a>
-                <a href="#dat-mua" class="hover:text-crimson transition-colors py-2">Đặt mua</a>
+            <!-- Menu Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-espresso/85">
+                <a href="#bo-suu-tap" class="hover:text-mocha transition-colors py-2">Bộ sưu tập</a>
+                <a href="#tuyen-ngon" class="hover:text-mocha transition-colors py-2">Tuyên ngôn</a>
+                <a href="#hdsd-qr" class="hover:text-mocha transition-colors py-2">HDSD QR</a>
+                <a href="#danh-gia" class="hover:text-mocha transition-colors py-2">Đánh giá</a>
+                <a href="#hoi-dap" class="hover:text-mocha transition-colors py-2">Hỏi đáp</a>
             </nav>
 
-            <!-- Nút Giỏ hàng & Instagram -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <a href="https://www.instagram.com/by.mocviet" target="_blank" rel="noopener noreferrer"
-                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-borderBeige hover:border-crimson text-ink/80 hover:text-crimson text-xs font-medium transition-all">
-                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    <span>@by.mocviet</span>
+            <!-- Nút Đặt hàng nhanh & Giỏ hàng -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="#dat-hang-nhanh" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-espresso/30 hover:border-espresso bg-latte/60 hover:bg-latte text-espresso text-xs font-semibold transition-all">
+                    Đặt hàng nhanh
                 </a>
-
-                <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-crimson hover:bg-crimsonDark text-paper text-xs sm:text-sm font-medium transition-all shadow-sm cursor-pointer">
+                <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-xs sm:text-sm font-medium transition-all shadow-sm cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                     </svg>
-                    <span>Giỏ hàng</span>
-                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-paper text-crimson rounded-full">0</span>
+                    <span class="hidden sm:inline">Giỏ hàng</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-latte text-espresso rounded-full">0</span>
+                </button>
+                <!-- Nút Menu Mobile -->
+                <button onclick="toggleMobileMenu()" aria-label="Mở menu" class="lg:hidden w-10 h-10 rounded-full border border-sand bg-latte/60 text-espresso flex items-center justify-center cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
                 </button>
             </div>
         </div>
+
+        <!-- Menu Mobile thả xuống -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-sand/60 bg-cream px-5 py-4 space-y-2 text-sm font-medium text-espresso">
+            <a href="#bo-suu-tap" onclick="toggleMobileMenu()" class="block py-2 border-b border-sand/30">Bộ sưu tập (20.000đ)</a>
+            <a href="#tuyen-ngon" onclick="toggleMobileMenu()" class="block py-2 border-b border-sand/30">Tuyên ngôn thương hiệu</a>
+            <a href="#hdsd-qr" onclick="toggleMobileMenu()" class="block py-2 border-b border-sand/30">Hướng dẫn sử dụng QR</a>
+            <a href="#dat-hang-nhanh" onclick="toggleMobileMenu()" class="block py-2 border-b border-sand/30">Đặt hàng nhanh</a>
+            <a href="#danh-gia" onclick="toggleMobileMenu()" class="block py-2 border-b border-sand/30">Feedback &amp; Đánh giá</a>
+            <a href="#hoi-dap" onclick="toggleMobileMenu()" class="block py-2">Hỏi đáp &amp; Trung tâm hỗ trợ</a>
+        </div>
     </header>
 
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="pt-32 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 lg:px-10 relative overflow-hidden">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="pt-32 pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-10">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <!-- Cột nội dung bên trái -->
+            <!-- Cột nội dung -->
             <div class="lg:col-span-6 text-center lg:text-left space-y-6">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-paperWarm border border-borderBeige text-crimson text-xs font-medium tracking-wider uppercase">
-                    <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
-                    <span>Ghim sách văn học tích hợp mã QR âm thanh</span>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-latte border border-sand text-espresso text-xs font-semibold tracking-wider uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-mocha"></span>
+                    <span>Bookmark Văn Học Việt • Đồng giá 20.000đ</span>
                 </div>
 
-                <!-- Logo MV thật + Tên thương hiệu Mộc Việt -->
-                <div class="flex flex-col sm:flex-row items-center lg:items-center justify-center lg:justify-start gap-4 pt-1">
-                    <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 overflow-hidden flex items-center justify-center">
+                <!-- Logo MV + Tên Mộc Việt -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
                         <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true"
-                             alt="Biểu trưng Mộc Việt"
-                             onerror="this.src='https://placehold.co/180x180/F9F6F0/6B1D1D?text=MV'"
+                             alt="Logo Mộc Việt"
+                             onerror="this.src='https://placehold.co/180x180/F5EFE6/4A3728?text=MV'"
                              class="w-full h-full object-contain scale-135 logo-blend">
                     </div>
-                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-ink tracking-tight leading-none">
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-espresso tracking-tight leading-none">
                         Mộc Việt
                     </h1>
                 </div>
 
-                <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl text-crimson font-medium">
+                <p class="font-serif italic text-2xl sm:text-3xl text-mocha font-medium">
                     “Một chiếc ghim, hai cách chạm.”
                 </p>
 
-                <p class="text-muted text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
-                    Gói trọn hồn quê và thi ca Việt Nam vào từng chiếc ghim đánh dấu trang nhỏ bé. Một mặt lưu giữ nét vẽ màu nước mộc mạc, mặt sau mở ra thanh âm và vần thơ sâu lắng qua từng nhịp chạm mã QR.
+                <p class="text-espresso/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                    Dòng bookmark thủ công lấy cảm hứng từ những áng văn chương Việt Nam bất hủ. Một mặt là bức tranh màu nước mộc mạc, mặt sau lưu giữ câu thơ trích dẫn cùng mã QR kết nối câu chuyện tác phẩm.
                 </p>
 
-                <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                    <a href="#bo-suu-tap" class="w-full sm:w-auto px-8 py-4 rounded-full bg-crimson hover:bg-crimsonDark text-paper font-medium text-sm tracking-wide transition-all shadow-md hover:shadow-lg text-center">
-                        Khám phá bộ sưu tập • 20.000đ
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                    <a href="#bo-suu-tap" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-espresso hover:bg-espressoDark text-cream font-medium text-sm tracking-wide transition-all shadow-md text-center">
+                        Xem bộ sưu tập
                     </a>
-                    <a href="#trai-nghiem" class="w-full sm:w-auto px-7 py-4 rounded-full border border-crimson/35 hover:border-crimson bg-paperWarm/70 text-crimson font-medium text-sm tracking-wide transition-all text-center">
-                        Chạm thử lật 3D &amp; QR
+                    <a href="#dat-hang-nhanh" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-espresso/40 hover:border-espresso bg-latte/70 hover:bg-latte text-espresso font-medium text-sm tracking-wide transition-all text-center">
+                        Đặt hàng nhanh
                     </a>
                 </div>
 
-                <!-- Thông số tinh gọn -->
-                <div class="pt-6 border-t border-borderBeige/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+                <!-- Thông số ngắn gọn -->
+                <div class="pt-6 border-t border-sand/60 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
                     <div>
-                        <p class="font-serif text-2xl font-bold text-ink">03</p>
-                        <p class="text-xs text-muted mt-0.5">Tác phẩm kinh điển</p>
+                        <p class="font-serif text-2xl font-bold text-espresso">03</p>
+                        <p class="text-xs text-mocha mt-0.5">Tác phẩm kinh điển</p>
                     </div>
                     <div>
-                        <p class="font-serif text-2xl font-bold text-crimson">20.000đ</p>
-                        <p class="text-xs text-muted mt-0.5">Đồng giá mỗi ghim</p>
+                        <p class="font-serif text-2xl font-bold text-espresso">20.000đ</p>
+                        <p class="text-xs text-mocha mt-0.5">Đồng giá mỗi ghim</p>
                     </div>
                     <div>
-                        <p class="font-serif text-2xl font-bold text-ink">2 Mặt</p>
-                        <p class="text-xs text-muted mt-0.5">Tranh vẽ &amp; Thơ QR</p>
+                        <p class="font-serif text-2xl font-bold text-espresso">2 Mặt</p>
+                        <p class="text-xs text-mocha mt-0.5">Tranh &amp; Thơ QR</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Cột trưng bày bộ 3 chiếc ghim thật trên trang sách mở -->
+            <!-- Cột ảnh nổi bật -->
             <div class="lg:col-span-6">
-                <div class="relative bg-paperWarm rounded-3xl p-4 sm:p-6 border border-borderBeige shadow-xl">
-                    <div class="rounded-2xl overflow-hidden bg-white shadow-inner aspect-[4/4] sm:aspect-[4/3] relative group">
+                <div class="bg-latte rounded-3xl p-4 sm:p-6 border border-sand shadow-xl">
+                    <div class="rounded-2xl overflow-hidden bg-cream aspect-[4/3] relative group">
                         <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/trevn3.jpg?raw=true"
-                             alt="Bộ sưu tập ghim sách Mộc Việt trên trang sách mở"
-                             onerror="this.src='https://placehold.co/800x600/F2ECE1/6B1D1D?text=Moc+Viet+Collection'"
+                             alt="Bộ 3 ghim sách Mộc Việt trên trang sách mở"
+                             onerror="this.src='https://placehold.co/800x600/E6D8C3/4A3728?text=Moc+Viet'"
                              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
-                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-paper/92 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-borderBeige/80 text-xs shadow-sm">
-                            <span class="font-serif italic text-sm text-ink">Bộ sưu tập Văn học Việt — Tre Việt Nam • Qua Đèo Ngang • Búp Sen Xanh</span>
-                            <button onclick="addComboToCart()" class="text-crimson font-semibold hover:underline shrink-0 ml-2 cursor-pointer">+ Trọn bộ 60k</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== TRIẾT LÝ "MỘT CHIẾC GHIM, HAI CÁCH CHẠM" ==================== -->
-    <section id="triet-ly" class="py-20 px-4 sm:px-6 lg:px-10 bg-paperWarm/70 border-y border-borderBeige">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-                <span class="text-xs uppercase tracking-[0.25em] text-crimson font-semibold">Triết lý chế tác</span>
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ink">Một chiếc ghim, hai cách chạm.</h2>
-                <p class="text-muted text-sm sm:text-base font-light">
-                    Không chỉ đơn thuần giữ lại trang sách đang đọc dở, mỗi chiếc ghim Mộc Việt là nhịp cầu nối giữa mỹ cảm truyền thống và chiều sâu cảm xúc đương đại.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Cách chạm 1 -->
-                <div class="bg-paper rounded-2xl p-8 sm:p-10 border border-borderBeige shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-                    <div class="w-12 h-12 rounded-2xl bg-crimson/10 text-crimson flex items-center justify-center font-serif text-2xl font-bold mb-6">
-                        I
-                    </div>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-3">Cách chạm thứ nhất: Thị giác &amp; Hội họa</h3>
-                    <p class="text-muted text-sm sm:text-base leading-relaxed mb-5">
-                        Mặt trước là bức tranh minh họa màu nước thủ công lấy cảm hứng từ những áng văn chương Việt Nam bất hủ. Từ lũy tre làng thanh bình, ánh hoàng hôn tịch mịch nơi Đèo Ngang đến đầm sen hồng tinh khôi — tất cả được ôm trọn trong khung viền hoa văn sóng nước cổ truyền.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs text-crimson font-medium">
-                        <span class="px-3 py-1 rounded-full bg-paperWarm border border-borderBeige">Màu nước thủ công</span>
-                        <span class="px-3 py-1 rounded-full bg-paperWarm border border-borderBeige">Viền sóng nước cổ</span>
-                        <span class="px-3 py-1 rounded-full bg-paperWarm border border-borderBeige">Giấy mỹ thuật cán mờ</span>
-                    </div>
-                </div>
-
-                <!-- Cách chạm 2 -->
-                <div class="bg-paper rounded-2xl p-8 sm:p-10 border border-borderBeige shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-                    <div class="w-12 h-12 rounded-2xl bg-crimson/10 text-crimson flex items-center justify-center font-serif text-2xl font-bold mb-6">
-                        II
-                    </div>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-3">Cách chạm thứ hai: Thi ca &amp; Thanh âm</h3>
-                    <p class="text-muted text-sm sm:text-base leading-relaxed mb-5">
-                        Lật sang mặt sau là những câu thơ, lời văn đắt giá nhất của tác phẩm được viết bằng nét chữ thư pháp mềm mại, đi kèm một <strong class="text-ink font-medium">mã QR độc bản</strong>. Chỉ một lần quét chạm, không gian âm thanh, giọng đọc và giai điệu dân tộc sẽ vang lên dẫn lối tâm hồn.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs text-crimson font-medium">
-                        <span class="px-3 py-1 rounded-full bg-paperWarm border border-borderBeige">Thư pháp trích dẫn</span>
-                        <span class="px-3 py-1 rounded-full bg-paperWarm border border-borderBeige">Mã QR âm thanh</span>
-                        <span class="px-3 py-1 rounded-full bg-paperWarm border border-borderBeige">Kết nối đa giác quan</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== KHU VỰC TƯƠNG TÁC: LẬT MẶT GHIM 3D & QUÉT ÂM THANH ==================== -->
-    <section id="trai-nghiem" class="py-20 px-4 sm:px-6 lg:px-10 bg-paper">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <span class="text-xs uppercase tracking-[0.25em] text-crimson font-semibold">Không gian tương tác</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Chạm thử vào từng chiếc ghim</h2>
-                <p class="text-muted text-sm sm:text-base">
-                    Chọn một tác phẩm bên dưới, bấm lật 3D giữa mặt trước và mặt sau thật của chiếc ghim, đồng thời trải nghiệm thanh âm êm dịu gợi mở từ mã QR.
-                </p>
-            </div>
-
-            <!-- Tabs chọn 1 trong 3 sản phẩm -->
-            <div class="flex flex-wrap justify-center gap-3 mb-12" id="interactive-tabs">
-                <button onclick="selectInteractiveProduct(0)" data-idx="0" class="inter-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer bg-crimson text-paper shadow-sm">
-                    1. Tre xanh Việt Nam
-                </button>
-                <button onclick="selectInteractiveProduct(1)" data-idx="1" class="inter-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer bg-paperWarm text-ink border border-borderBeige hover:border-crimson">
-                    2. Qua Đèo Ngang
-                </button>
-                <button onclick="selectInteractiveProduct(2)" data-idx="2" class="inter-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer bg-paperWarm text-ink border border-borderBeige hover:border-crimson">
-                    3. Búp sen xanh
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-paperWarm/85 rounded-3xl p-6 sm:p-10 border border-borderBeige shadow-lg">
-                <!-- Cột trái: Thẻ lật 3D sử dụng chính ảnh 2 mặt thật (trevn2, quadeo2, bupsen2) -->
-                <div class="lg:col-span-5 flex flex-col items-center">
-                    <div class="w-[195px] sm:w-[220px] h-[520px] sm:h-[580px] perspective-1200 cursor-pointer" onclick="flipInteractiveCard()" title="Bấm để lật mặt trước / mặt sau">
-                        <div id="interactive-flip-inner" class="flip-card-inner">
-                            <!-- Mặt trước: Tranh vẽ thật -->
-                            <div class="flip-card-face bg-paper">
-                                <img id="interactive-front-img"
-                                     src="https://github.com/KanKenKu/mocviet-assets/blob/main/trevn2.PNG?raw=true"
-                                     alt="Mặt trước ghim sách"
-                                     class="dual-side-front">
-                            </div>
-                            <!-- Mặt sau: Thơ & QR thật -->
-                            <div class="flip-card-face flip-card-back bg-paper">
-                                <img id="interactive-back-img"
-                                     src="https://github.com/KanKenKu/mocviet-assets/blob/main/trevn2.PNG?raw=true"
-                                     alt="Mặt sau ghim sách có thơ và mã QR"
-                                     class="dual-side-back">
-                            </div>
-                        </div>
-                    </div>
-
-                    <button onclick="flipInteractiveCard()" class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-crimson text-paper text-sm font-medium transition-colors shadow cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                        </svg>
-                        <span id="flip-btn-label">Lật sang mặt sau (Thơ &amp; QR)</span>
-                    </button>
-                </div>
-
-                <!-- Cột phải: Thông tin tác phẩm & Trình phát âm thanh QR -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="space-y-2">
-                        <span id="inter-author" class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold">Cảm hứng: Nguyễn Duy</span>
-                        <h3 id="inter-title" class="font-serif text-3xl sm:text-4xl font-bold text-ink">Tre xanh Việt Nam</h3>
-                    </div>
-
-                    <blockquote id="inter-quote" class="font-calligraphy text-2xl sm:text-3xl text-crimson bg-paper p-5 rounded-2xl border-l-4 border-crimson leading-relaxed shadow-2xs">
-                        “Tre xanh / Xanh tự bao giờ? / Chuyện ngày xưa... / có bờ tre xanh.”
-                    </blockquote>
-
-                    <p id="inter-desc" class="text-muted text-sm sm:text-base leading-relaxed">
-                        Lấy cảm hứng từ bài thơ "Tre Việt Nam" của nhà thơ Nguyễn Duy. Bức tranh tái hiện lũy tre làng xanh mát bên con đường đất uốn lượn, những mầm măng non vươn lên dưới nắng sớm miền quê bình yên.
-                    </p>
-
-                    <!-- Hộp mô phỏng trải nghiệm quét mã QR âm thanh -->
-                    <div class="p-5 rounded-2xl bg-paper border border-borderBeige space-y-4">
-                        <div class="flex items-center justify-between gap-4">
-                            <div>
-                                <p class="text-xs uppercase tracking-wider text-muted font-semibold">Cách chạm thứ hai • Trải nghiệm QR</p>
-                                <p id="inter-audio-title" class="font-serif text-lg font-bold text-ink mt-0.5">Thanh âm: Tiếng gió rì rào qua lũy tre &amp; sáo trúc quê hương</p>
-                            </div>
-                            <!-- Sóng âm -->
-                            <div id="sound-visualizer" class="hidden items-end gap-1 h-6 px-2">
-                                <span class="wave-bar w-1 bg-crimson rounded-full"></span>
-                                <span class="wave-bar w-1 bg-crimson rounded-full"></span>
-                                <span class="wave-bar w-1 bg-crimson rounded-full"></span>
-                                <span class="wave-bar w-1 bg-crimson rounded-full"></span>
-                                <span class="wave-bar w-1 bg-crimson rounded-full"></span>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-3">
-                            <button id="play-sound-btn" onclick="togglePreviewAudio()" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-crimson hover:bg-crimsonDark text-paper text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm">
-                                <svg id="play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                <span id="play-btn-text">Chạm nghe âm thanh / Quét QR</span>
-                            </button>
-                            <button onclick="addCurrentInteractiveToCart()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-crimson text-crimson hover:bg-crimson hover:text-paper text-xs sm:text-sm font-medium transition-all cursor-pointer">
-                                <span>+ Thêm mẫu này (20.000đ)</span>
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-cream/92 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-sand/80 text-xs">
+                            <span class="font-serif italic text-sm text-espresso truncate">Tre Việt Nam • Qua Đèo Ngang • Búp Sen Xanh</span>
+                            <button onclick="addComboToCart()" class="text-espresso font-semibold underline decoration-mocha hover:text-mocha shrink-0 cursor-pointer">
+                                + Combo 60k
                             </button>
                         </div>
                     </div>
@@ -387,135 +254,392 @@
         </div>
     </section>
 
-    <!-- ==================== BỘ SƯU TẬP SẢN PHẨM (3 SẢN PHẨM - 20.000Đ) ==================== -->
-    <section id="bo-suu-tap" class="py-20 md:py-28 px-4 sm:px-6 lg:px-10 bg-paperWarm/50 border-t border-borderBeige">
+    <!-- ==================== 4. BỘ SƯU TẬP 3 SẢN PHẨM ==================== -->
+    <section id="bo-suu-tap" class="py-20 md:py-24 px-4 sm:px-6 lg:px-10 bg-latte/45 border-y border-sand/60">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
                 <div class="space-y-2.5">
-                    <span class="text-xs uppercase tracking-[0.25em] text-crimson font-semibold">Bộ sưu tập đầu tay</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ink">Tinh hoa Văn học Việt</h2>
-                    <p class="text-muted text-sm sm:text-base max-w-xl">
-                        Mỗi mẫu ghim sách gồm đầy đủ 4 góc ảnh thực tế. Chuyển đổi các nút số (1–4) hoặc bấm trực tiếp vào ảnh để xem phóng to trọn vẹn từng chi tiết.
+                    <span class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Bộ sưu tập đầu tay</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso">Tinh hoa Văn học Việt</h2>
+                    <p class="text-espresso/75 text-sm sm:text-base max-w-xl font-light">
+                        Chuyển đổi các nút số (1–4) ngay trên từng thẻ để xem đủ 4 góc ảnh thực tế, hoặc bấm vào ảnh để phóng to chi tiết (Lightbox).
                     </p>
                 </div>
-                <div class="inline-flex items-center gap-3 bg-paper px-5 py-3 rounded-2xl border border-borderBeige self-start shadow-2xs">
-                    <span class="text-xs text-muted uppercase tracking-wider">Combo trọn bộ 3 mẫu:</span>
-                    <span class="font-serif text-xl font-bold text-crimson">60.000đ</span>
-                    <button onclick="addComboToCart()" class="ml-1 px-3.5 py-1.5 rounded-full bg-crimson text-paper text-xs font-medium hover:bg-crimsonDark transition-colors cursor-pointer">
-                        Thêm trọn bộ
+                <div class="inline-flex items-center gap-3 bg-cream px-5 py-3 rounded-2xl border border-sand shadow-2xs self-start">
+                    <span class="text-xs text-mocha uppercase tracking-wider font-medium">Combo trọn bộ 3 mẫu:</span>
+                    <span class="font-serif text-xl font-bold text-espresso">60.000đ</span>
+                    <button onclick="addComboToCart()" class="px-4 py-1.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-xs font-medium transition-colors cursor-pointer">
+                        Thêm combo
                     </button>
                 </div>
             </div>
 
-            <!-- Lưới 3 sản phẩm -->
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-                <!-- Render 3 sản phẩm kèm 4 ảnh thật từ GitHub bằng JavaScript -->
+                <!-- Render bằng JS -->
             </div>
         </div>
     </section>
 
-    <!-- ==================== CÂU CHUYỆN THƯƠNG HIỆU & ĐẶT MUA ==================== -->
-    <section id="dat-mua" class="py-20 md:py-24 px-4 sm:px-6 lg:px-10 border-t border-borderBeige">
-        <div class="max-w-4xl mx-auto text-center space-y-6">
-            <div class="w-20 h-20 mx-auto overflow-hidden flex items-center justify-center">
-                <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true"
-                     alt="Logo Mộc Việt"
-                     onerror="this.src='https://placehold.co/150x150/F9F6F0/6B1D1D?text=MV'"
-                     class="w-full h-full object-contain scale-135 logo-blend">
-            </div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Về Mộc Việt</h2>
-            <p class="text-muted text-base sm:text-lg leading-relaxed font-light">
-                “Mộc” là sự chân phương, giản dị của giấy, của màu nước và những điều tự nhiên không phô trương. “Việt” là cội nguồn văn hóa, là những câu thơ đã nuôi dưỡng tâm hồn bao thế hệ. Tại <strong class="text-ink font-medium">Mộc Việt</strong>, chúng mình tin rằng một chiếc ghim sách nhỏ bé cũng có thể trở thành món quà tinh thần ấm áp — nơi bạn chạm vào cái đẹp bằng ánh nhìn, và chạm vào ký ức bằng thanh âm.
-            </p>
-            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
-                <button onclick="toggleCart(true)" class="px-8 py-3.5 rounded-full bg-crimson hover:bg-crimsonDark text-paper text-sm font-medium transition-all shadow cursor-pointer">
-                    Mở giỏ hàng đặt mua ngay
-                </button>
-                <a href="https://www.instagram.com/by.mocviet" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-crimson text-crimson hover:bg-crimson hover:text-paper text-sm font-medium transition-all">
-                    <span>Nhắn tin trực tiếp @by.mocviet</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
+    <!-- ==================== 3. TUYÊN NGÔN THƯƠNG HIỆU ==================== -->
+    <section id="tuyen-ngon" class="py-20 md:py-28 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-latte/65 border border-sand rounded-3xl p-8 sm:p-12 md:p-16 shadow-sm relative overflow-hidden">
+                <!-- Họa tiết khung viền góc tinh tế -->
+                <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-mocha/50 rounded-tl-lg"></div>
+                <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-mocha/50 rounded-tr-lg"></div>
+                <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-mocha/50 rounded-bl-lg"></div>
+                <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-mocha/50 rounded-br-lg"></div>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-paperWarm border-t border-borderBeige py-14 px-4 sm:px-6 lg:px-10">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-2">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 overflow-hidden flex items-center justify-center">
+                <div class="text-center space-y-3 mb-10">
+                    <div class="w-16 h-16 mx-auto mb-2">
                         <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true"
                              alt="Logo Mộc Việt"
-                             onerror="this.src='https://placehold.co/100x100/F2ECE1/6B1D1D?text=MV'"
-                             class="w-full h-full object-contain scale-135 logo-blend">
+                             onerror="this.src='https://placehold.co/120x120/E6D8C3/4A3728?text=MV'"
+                             class="w-full h-full object-contain scale-125 logo-blend">
                     </div>
-                    <span class="font-serif text-xl font-bold tracking-[0.14em] text-ink uppercase">Mộc Việt</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-espresso tracking-wide uppercase">
+                        TUYÊN NGÔN THƯƠNG HIỆU MỘC VIỆT
+                    </h2>
+                    <p class="text-xs sm:text-sm uppercase tracking-[0.26em] text-mocha font-semibold">
+                        MỘT CHIẾC GHIM, HAI CÁCH CHẠM
+                    </p>
+                    <div class="w-20 h-px bg-sand mx-auto pt-2"></div>
                 </div>
-                <p class="font-serif italic text-lg text-crimson">“Một chiếc ghim, hai cách chạm.”</p>
+
+                <div class="space-y-6 text-espresso/90 text-base sm:text-lg leading-relaxed font-light text-justify sm:text-left">
+                    <p>
+                        Mộc Việt ra đời từ tình yêu dành cho văn chương và những giá trị văn hóa truyền thống của dân tộc. Chúng tôi tin rằng, mỗi trang sách không chỉ lưu giữ con chữ, mà còn chứa đựng bóng dáng quê hương, tiếng nói cha ông và những nét đẹp đã bồi đắp nên tâm hồn người Việt qua bao thế hệ.
+                    </p>
+                    <p>
+                        Với mong muốn đưa văn hóa dân tộc đến gần hơn với đời sống hiện đại, Mộc Việt lựa chọn chiếc bookmark làm cầu nối giữa văn chương và con người. Một chiếc ghim nhỏ bé, nhưng mang hai cách chạm: chạm vào từng trang sách, lưu giữ những dòng chữ còn dang dở; và chạm đến tâm hồn, khơi gợi tình yêu văn chương cùng niềm tự hào về bản sắc Việt.
+                    </p>
+                    <p>
+                        Chúng tôi không chỉ mong muốn tạo nên một sản phẩm hữu ích, mà còn muốn gửi gắm vào đó những câu chuyện về non sông, lịch sử và con người Việt Nam. Bởi gìn giữ văn hóa không nhất thiết phải bắt đầu từ những điều lớn lao, mà có thể khởi nguồn từ một trang sách, một dấu ghim và sự trân trọng dành cho những giá trị thân thuộc.
+                    </p>
+                    <p>
+                        Mộc Việt tin rằng văn hóa không chỉ thuộc về quá khứ để ngợi ca, mà cần được tiếp nối, nâng niu và lan tỏa trong hiện tại.
+                    </p>
+                </div>
+
+                <div class="mt-10 pt-8 border-t border-sand text-center">
+                    <p class="font-serif text-lg sm:text-xl font-bold tracking-[0.14em] text-espresso uppercase">
+                        MỘC VIỆT – MỘT CHIẾC GHIM, HAI CÁCH CHẠM.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. HƯỚNG DẪN SỬ DỤNG MÃ QR (KHÔNG CÓ ÂM THANH) ==================== -->
+    <section id="hdsd-qr" class="py-20 md:py-24 px-4 sm:px-6 lg:px-10 bg-latte/45 border-y border-sand/60">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Hướng dẫn sử dụng</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso">Khám phá câu chuyện qua mã QR</h2>
+                <p class="text-espresso/75 text-sm sm:text-base font-light">
+                    Mỗi chiếc ghim Mộc Việt đều tích hợp một mã QR tinh gọn ở mặt sau. Chỉ với 4 thao tác đơn giản, bạn có thể mở ra trọn vẹn câu chuyện và tác phẩm đi kèm.
+                </p>
             </div>
 
-            <div class="flex flex-col items-center md:items-end gap-3 text-sm text-muted">
-                <a href="https://www.instagram.com/by.mocviet" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 text-ink hover:text-crimson font-medium transition-colors">
-                    <svg class="w-4 h-4 text-crimson" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    <span>Instagram: @by.mocviet</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Cột trái: 4 bước HDSD trực quan -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-cream rounded-2xl p-6 border border-sand shadow-2xs space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-espresso text-cream font-serif font-bold text-lg flex items-center justify-center">1</div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Lật mặt sau chiếc ghim</h3>
+                        <p class="text-sm text-espresso/75 leading-relaxed">
+                            Lật sang mặt sau nơi in câu thơ thư pháp và ô vuông mã QR trên nền họa tiết đồng điệu với tác phẩm.
+                        </p>
+                    </div>
+
+                    <div class="bg-cream rounded-2xl p-6 border border-sand shadow-2xs space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-espresso text-cream font-serif font-bold text-lg flex items-center justify-center">2</div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Mở camera điện thoại hoặc Zalo</h3>
+                        <p class="text-sm text-espresso/75 leading-relaxed">
+                            Sử dụng ứng dụng Camera mặc định trên iPhone/Android hoặc tính năng quét mã QR có sẵn trong Zalo.
+                        </p>
+                    </div>
+
+                    <div class="bg-cream rounded-2xl p-6 border border-sand shadow-2xs space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-espresso text-cream font-serif font-bold text-lg flex items-center justify-center">3</div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Đưa mã QR vào khung hình</h3>
+                        <p class="text-sm text-espresso/75 leading-relaxed">
+                            Giữ điện thoại cách bookmark khoảng 10–15cm ở nơi đủ sáng để ống kính nhận diện mã nhanh và chính xác.
+                        </p>
+                    </div>
+
+                    <div class="bg-cream rounded-2xl p-6 border border-sand shadow-2xs space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-espresso text-cream font-serif font-bold text-lg flex items-center justify-center">4</div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Chạm vào liên kết hiện ra</h3>
+                        <p class="text-sm text-espresso/75 leading-relaxed">
+                            Nhấn vào đường dẫn hiển thị trên màn hình để khám phá trọn vẹn câu chuyện, bối cảnh và nội dung tác phẩm.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Xem trước & lật 2 mặt thật (Không có âm thanh) -->
+                <div class="lg:col-span-5 bg-cream rounded-3xl p-6 sm:p-8 border border-sand shadow-md flex flex-col items-center">
+                    <div class="flex flex-wrap justify-center gap-2 mb-6">
+                        <button onclick="selectPreviewDual(0)" data-dual="0" class="dual-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer bg-espresso text-cream">Tre Việt Nam</button>
+                        <button onclick="selectPreviewDual(1)" data-dual="1" class="dual-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer bg-latte text-espresso border border-sand">Qua Đèo Ngang</button>
+                        <button onclick="selectPreviewDual(2)" data-dual="2" class="dual-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer bg-latte text-espresso border border-sand">Búp sen xanh</button>
+                    </div>
+
+                    <div class="w-[175px] sm:w-[195px] h-[470px] sm:h-[520px] perspective-1200 cursor-pointer" onclick="flipDualCard()" title="Bấm để lật xem mặt trước và mặt sau">
+                        <div id="dual-flip-inner" class="flip-card-inner">
+                            <div class="flip-card-face bg-latte">
+                                <img id="dual-front-img" src="https://github.com/KanKenKu/mocviet-assets/blob/main/trevn2.PNG?raw=true" alt="Mặt trước ghim sách" class="dual-side-front">
+                            </div>
+                            <div class="flip-card-face flip-card-back bg-latte">
+                                <img id="dual-back-img" src="https://github.com/KanKenKu/mocviet-assets/blob/main/trevn2.PNG?raw=true" alt="Mặt sau ghim sách có mã QR" class="dual-side-back">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="flipDualCard()" class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-xs sm:text-sm font-medium transition-colors shadow cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span id="dual-flip-label">Lật sang mặt sau (Xem vị trí QR)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ĐẶT HÀNG NHANH (QUICK ORDER FORM) ==================== -->
+    <section id="dat-hang-nhanh" class="py-20 md:py-24 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Đặt mua dễ dàng</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso">Đặt hàng nhanh</h2>
+                <p class="text-espresso/75 text-sm sm:text-base font-light">
+                    Chọn số lượng từng mẫu, hệ thống sẽ tự tính tổng tiền và soạn sẵn nội dung để bạn gửi nhanh qua Instagram <strong class="font-semibold text-espresso">@by.mocviet</strong>.
+                </p>
+            </div>
+
+            <div class="bg-latte/70 border border-sand rounded-3xl p-6 sm:p-10 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Chọn số lượng & thông tin người nhận -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <h3 class="font-serif text-xl font-bold text-espresso">1. Chọn mẫu ghim sách (20.000đ/chiếc)</h3>
+                        <button type="button" onclick="applyQuickCombo()" class="px-4 py-1.5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-xs font-medium transition-colors cursor-pointer">
+                            Chọn nhanh Combo 3 mẫu – 60.000đ
+                        </button>
+                    </div>
+
+                    <div id="quick-order-products" class="space-y-3">
+                        <!-- Render 3 dòng chọn số lượng bằng JS -->
+                    </div>
+
+                    <div class="pt-4 border-t border-sand space-y-3.5">
+                        <h3 class="font-serif text-xl font-bold text-espresso">2. Thông tin nhận hàng</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <input id="qo-name" oninput="updateQuickOrderSummary()" type="text" placeholder="Họ và tên của bạn *" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso placeholder:text-mocha/70 focus:outline-none focus:border-espresso">
+                            <input id="qo-phone" oninput="updateQuickOrderSummary()" type="text" placeholder="Số điện thoại *" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso placeholder:text-mocha/70 focus:outline-none focus:border-espresso">
+                        </div>
+                        <input id="qo-address" oninput="updateQuickOrderSummary()" type="text" placeholder="Địa chỉ nhận hàng *" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso placeholder:text-mocha/70 focus:outline-none focus:border-espresso">
+                        <textarea id="qo-note" oninput="updateQuickOrderSummary()" rows="2" placeholder="Ghi chú thêm (ví dụ: gói quà, viết thiệp...)" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso placeholder:text-mocha/70 focus:outline-none focus:border-espresso resize-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt đơn hàng tự động -->
+                <div class="lg:col-span-5 bg-cream rounded-2xl p-6 border border-sand flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <h3 class="font-serif text-xl font-bold text-espresso border-b border-sand/60 pb-3">Tóm tắt đơn hàng</h3>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-mocha">Tổng số lượng:</span>
+                            <span id="qo-total-qty" class="font-semibold text-espresso">0 chiếc</span>
+                        </div>
+                        <div class="flex items-center justify-between text-lg">
+                            <span class="text-espresso font-medium">Tạm tính:</span>
+                            <span id="qo-total-price" class="font-serif text-2xl font-bold text-espresso">0đ</span>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs text-mocha font-medium">Nội dung đơn hàng soạn sẵn:</label>
+                            <textarea id="qo-preview-text" readonly rows="7" class="w-full p-3.5 rounded-xl bg-latte/50 border border-sand text-xs text-espresso leading-relaxed focus:outline-none resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <button type="button" onclick="copyQuickOrder()" class="w-full py-3.5 px-5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-sm font-medium transition-colors shadow cursor-pointer">
+                            Sao chép đơn hàng
+                        </button>
+                        <a href="https://www.instagram.com/by.mocviet" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-5 rounded-full border border-espresso text-espresso hover:bg-latte text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                            <span>Mở thẳng Instagram @by.mocviet</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FEEDBACK KHÁCH HÀNG & ĐÁNH GIÁ ==================== -->
+    <section id="danh-gia" class="py-20 md:py-24 px-4 sm:px-6 lg:px-10 bg-latte/45 border-y border-sand/60">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Cảm nhận người đọc</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-espresso">Feedback &amp; Đánh giá</h2>
+                <p class="text-espresso/75 text-sm sm:text-base font-light">
+                    Những chia sẻ chân thực từ bạn đọc đã chạm tay vào bộ sưu tập ghim sách Mộc Việt.
+                </p>
+            </div>
+
+            <!-- Danh sách đánh giá -->
+            <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Biểu mẫu gửi đánh giá mới -->
+            <div class="max-w-2xl mx-auto bg-cream rounded-3xl p-6 sm:p-8 border border-sand shadow-sm">
+                <h3 class="font-serif text-2xl font-bold text-espresso text-center mb-2">Gửi đánh giá của bạn</h3>
+                <p class="text-xs text-mocha text-center mb-6">Cảm nhận của bạn sẽ hiển thị ngay trên giao diện trang web.</p>
+
+                <form id="review-form" onsubmit="submitReview(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input id="rv-name" type="text" required placeholder="Tên của bạn *" class="w-full px-4 py-2.5 rounded-xl bg-latte/40 border border-sand text-sm text-espresso focus:outline-none focus:border-espresso">
+                        <select id="rv-product" class="w-full px-4 py-2.5 rounded-xl bg-latte/40 border border-sand text-sm text-espresso focus:outline-none focus:border-espresso">
+                            <option value="Combo 3 mẫu Mộc Việt">Combo 3 mẫu Mộc Việt</option>
+                            <option value="Tre xanh Việt Nam">Tre xanh Việt Nam</option>
+                            <option value="Qua Đèo Ngang">Qua Đèo Ngang</option>
+                            <option value="Búp sen xanh">Búp sen xanh</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-center sm:justify-start gap-2">
+                        <span class="text-xs text-mocha font-medium mr-1">Đánh giá:</span>
+                        <div id="star-selector" class="flex items-center gap-1 text-xl cursor-pointer text-espresso">
+                            <span data-star="1" onclick="setReviewStars(1)">★</span>
+                            <span data-star="2" onclick="setReviewStars(2)">★</span>
+                            <span data-star="3" onclick="setReviewStars(3)">★</span>
+                            <span data-star="4" onclick="setReviewStars(4)">★</span>
+                            <span data-star="5" onclick="setReviewStars(5)">★</span>
+                        </div>
+                    </div>
+                    <textarea id="rv-content" required rows="3" placeholder="Chia sẻ cảm nhận của bạn về chất giấy, màu sắc, nét thơ hoặc mã QR..." class="w-full px-4 py-3 rounded-xl bg-latte/40 border border-sand text-sm text-espresso focus:outline-none focus:border-espresso resize-none"></textarea>
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-full bg-espresso hover:bg-espressoDark text-cream text-sm font-medium transition-colors cursor-pointer">
+                        Gửi đánh giá
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. HỎI ĐÁP (FAQ) & TRUNG TÂM HỖ TRỢ ==================== -->
+    <section id="hoi-dap" class="py-20 md:py-24 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <!-- Accordion FAQ -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="space-y-2">
+                    <span class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Câu hỏi thường gặp</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Hỏi đáp (FAQ)</h2>
+                </div>
+
+                <div id="faq-container" class="space-y-3">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+
+            <!-- Trung tâm hỗ trợ -->
+            <div class="lg:col-span-5">
+                <div class="bg-latte rounded-3xl p-8 border border-sand shadow-sm space-y-6 sticky top-28">
+                    <div class="space-y-2">
+                        <span class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Luôn sẵn sàng lắng nghe</span>
+                        <h3 class="font-serif text-3xl font-bold text-espresso">Trung tâm hỗ trợ</h3>
+                        <p class="text-sm text-espresso/80 leading-relaxed font-light">
+                            Bạn cần tư vấn chọn mẫu, đặt số lượng quà tặng hay gặp vấn đề khi quét mã QR? Liên hệ trực tiếp với đội ngũ Mộc Việt nhé.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cream border border-sand space-y-3">
+                        <p class="text-xs text-mocha uppercase tracking-wider font-semibold">Kênh hỗ trợ chính thức</p>
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="font-serif text-xl font-bold text-espresso">@by.mocviet</span>
+                            <button onclick="copyInstagramHandle()" class="px-3.5 py-1.5 rounded-full border border-espresso/40 hover:bg-latte text-espresso text-xs font-medium transition-colors cursor-pointer">
+                                Sao chép handle
+                            </button>
+                        </div>
+                        <a href="https://www.instagram.com/by.mocviet" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-espresso hover:bg-espressoDark text-cream text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                            <span>Nhắn tin Instagram hỗ trợ</span>
+                        </a>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs text-espresso/80 pt-2 border-t border-sand/60">
+                        <p><strong class="font-semibold text-espresso">Hỗ trợ đổi trả:</strong> Đổi mới 1-1 miễn phí trong 3 ngày nếu sản phẩm bị rách, nhòe mực hoặc lỗi mã QR do vận chuyển/sản xuất.</p>
+                        <p><strong class="font-semibold text-espresso">Thời gian phản hồi:</strong> Nhanh chóng trong ngày qua tin nhắn trực tiếp (DM) tại Instagram @by.mocviet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="bg-latte border-t border-sand py-12 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-1.5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 flex items-center justify-center">
+                        <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true"
+                             alt="Logo Mộc Việt"
+                             onerror="this.src='https://placehold.co/100x100/E6D8C3/4A3728?text=MV'"
+                             class="w-full h-full object-contain scale-125 logo-blend">
+                    </div>
+                    <span class="font-serif text-xl font-bold tracking-[0.14em] text-espresso uppercase">Mộc Việt</span>
+                </div>
+                <p class="font-serif italic text-base text-mocha">“Một chiếc ghim, hai cách chạm.”</p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end gap-2 text-sm text-espresso/80">
+                <a href="https://www.instagram.com/by.mocviet" target="_blank" rel="noopener noreferrer" class="font-semibold text-espresso hover:text-mocha transition-colors">
+                    Instagram: @by.mocviet
                 </a>
-                <p class="text-xs">© 2026 Mộc Việt. Giữ gìn nét mộc văn chương Việt.</p>
+                <p class="text-xs text-mocha">© 2026 Mộc Việt. Gìn giữ nét đẹp văn chương Việt.</p>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== MODAL CHI TIẾT SẢN PHẨM & LIGHTBOX 4 ẢNH THẬT ==================== -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/65 backdrop-blur-sm" onclick="if(event.target === this) closeProductModal()">
-        <div class="bg-paper rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-borderBeige shadow-2xl relative">
-            <button onclick="closeProductModal()" aria-label="Đóng" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-paperWarm hover:bg-crimson hover:text-paper text-ink flex items-center justify-center transition-colors cursor-pointer shadow-xs">
+    <!-- ==================== MODAL LIGHTBOX XEM CHI TIẾT 4 ẢNH THẬT ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm" onclick="if(event.target === this) closeProductModal()">
+        <div class="bg-cream rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-sand shadow-2xl relative">
+            <button onclick="closeProductModal()" aria-label="Đóng" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-latte hover:bg-espresso hover:text-cream text-espresso flex items-center justify-center transition-colors cursor-pointer">
                 ✕
             </button>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8">
-                <!-- Cột ảnh lớn + 4 thumbnail ảnh thật -->
                 <div class="md:col-span-6 space-y-4">
-                    <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-paperWarm border border-borderBeige shadow-inner flex items-center justify-center">
-                        <img id="modal-main-img"
-                             src=""
-                             alt="Chi tiết sản phẩm Mộc Việt"
-                             class="w-full h-full object-contain transition-all duration-300">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-latte/50 border border-sand flex items-center justify-center">
+                        <img id="modal-main-img" src="" alt="Chi tiết sản phẩm" class="w-full h-full object-contain">
                     </div>
-                    <div class="grid grid-cols-4 gap-2.5" id="modal-thumbnails">
-                        <!-- 4 nút chọn ảnh thật -->
-                    </div>
-                    <p id="modal-angle-caption" class="text-xs text-center text-muted italic"></p>
+                    <div class="grid grid-cols-4 gap-2.5" id="modal-thumbnails"></div>
+                    <p id="modal-angle-caption" class="text-xs text-center text-mocha italic"></p>
                 </div>
 
-                <!-- Cột thông tin chi tiết -->
                 <div class="md:col-span-6 flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
                         <div>
-                            <span id="modal-author" class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold"></span>
-                            <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1"></h3>
-                            <p class="font-serif text-2xl font-bold text-crimson mt-2">20.000đ <span class="text-xs font-sans font-normal text-muted">/ chiếc</span></p>
+                            <span id="modal-author" class="text-xs uppercase tracking-[0.2em] text-mocha font-semibold"></span>
+                            <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1"></h3>
+                            <p class="font-serif text-2xl font-bold text-espresso mt-2">20.000đ <span class="text-xs font-sans font-normal text-mocha">/ chiếc</span></p>
                         </div>
 
-                        <blockquote id="modal-quote" class="font-calligraphy text-2xl text-crimson bg-paperWarm p-4 rounded-xl border-l-4 border-crimson"></blockquote>
+                        <blockquote id="modal-quote" class="font-calligraphy text-2xl text-espresso bg-latte/60 p-4 rounded-xl border-l-4 border-mocha"></blockquote>
+                        <p id="modal-desc" class="text-sm text-espresso/80 leading-relaxed"></p>
 
-                        <p id="modal-desc" class="text-sm text-muted leading-relaxed"></p>
-
-                        <div class="border-t border-borderBeige pt-4 space-y-2 text-xs text-ink/80">
-                            <p><strong class="font-semibold">Kích thước:</strong> 5cm × 15cm (nhỏ gọn, vừa vặn mọi khổ sách)</p>
-                            <p><strong class="font-semibold">Chất liệu:</strong> Giấy mỹ thuật định lượng cao 350gsm, cán mờ chống ẩm nhẹ</p>
-                            <p><strong class="font-semibold">Tính năng:</strong> Tranh màu nước mặt trước + Thơ thư pháp &amp; Mã QR âm thanh mặt sau</p>
+                        <div class="border-t border-sand/70 pt-4 space-y-1.5 text-xs text-espresso/80">
+                            <p><strong class="font-semibold text-espresso">Kích thước:</strong> 5cm × 15cm (phù hợp mọi khổ sách)</p>
+                            <p><strong class="font-semibold text-espresso">Chất liệu:</strong> Giấy mỹ thuật 350gsm dày dặn, cán mờ dịu mắt</p>
+                            <p><strong class="font-semibold text-espresso">Thiết kế:</strong> 2 mặt (Tranh màu nước mặt trước + Thơ &amp; QR mặt sau)</p>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-borderBeige flex items-center gap-3">
-                        <div class="flex items-center border border-borderBeige rounded-full bg-paperWarm px-2">
-                            <button onclick="changeModalQty(-1)" class="w-9 h-9 text-lg font-medium text-ink hover:text-crimson cursor-pointer">−</button>
+                    <div class="pt-4 border-t border-sand/70 flex items-center gap-3">
+                        <div class="flex items-center border border-sand rounded-full bg-latte/60 px-2">
+                            <button onclick="changeModalQty(-1)" class="w-9 h-9 text-lg font-medium text-espresso cursor-pointer">−</button>
                             <span id="modal-qty" class="w-8 text-center text-sm font-semibold">1</span>
-                            <button onclick="changeModalQty(1)" class="w-9 h-9 text-lg font-medium text-ink hover:text-crimson cursor-pointer">+</button>
+                            <button onclick="changeModalQty(1)" class="w-9 h-9 text-lg font-medium text-espresso cursor-pointer">+</button>
                         </div>
-                        <button onclick="addModalProductToCart()" class="flex-1 py-3.5 px-6 rounded-full bg-crimson hover:bg-crimsonDark text-paper text-sm font-medium transition-colors shadow cursor-pointer">
+                        <button onclick="addModalProductToCart()" class="flex-1 py-3.5 px-6 rounded-full bg-espresso hover:bg-espressoDark text-cream text-sm font-medium transition-colors shadow cursor-pointer">
                             Thêm vào giỏ — <span id="modal-btn-subtotal">20.000đ</span>
                         </button>
                     </div>
@@ -524,69 +648,51 @@
         </div>
     </div>
 
-    <!-- ==================== DRAWER GIỎ HÀNG & ĐẶT MUA QUA INSTAGRAM ==================== -->
-    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-ink/50 backdrop-blur-xs" onclick="if(event.target === this) toggleCart(false)">
-        <div class="bg-paper w-full max-w-md h-full flex flex-col justify-between shadow-2xl border-l border-borderBeige">
-            <!-- Header giỏ hàng -->
-            <div class="p-6 border-b border-borderBeige flex items-center justify-between">
+    <!-- ==================== DRAWER GIỎ HÀNG ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-espresso/50 backdrop-blur-xs" onclick="if(event.target === this) toggleCart(false)">
+        <div class="bg-cream w-full max-w-md h-full flex flex-col justify-between shadow-2xl border-l border-sand">
+            <div class="p-6 border-b border-sand flex items-center justify-between">
                 <div>
-                    <h3 class="font-serif text-2xl font-bold text-ink">Giỏ hàng Mộc Việt</h3>
-                    <p class="text-xs text-muted">Đồng giá 20.000đ / chiếc ghim sách</p>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Giỏ hàng Mộc Việt</h3>
+                    <p class="text-xs text-mocha">Đồng giá 20.000đ / chiếc ghim sách</p>
                 </div>
-                <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-paperWarm hover:bg-crimson hover:text-paper flex items-center justify-center transition-colors cursor-pointer">✕</button>
+                <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-latte hover:bg-espresso hover:text-cream flex items-center justify-center transition-colors cursor-pointer">✕</button>
             </div>
 
-            <!-- Danh sách sản phẩm trong giỏ -->
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <!-- Render bằng JS -->
-            </div>
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
 
-            <!-- Footer giỏ hàng & Form đặt nhanh -->
-            <div class="p-6 bg-paperWarm border-t border-borderBeige space-y-4">
+            <div class="p-6 bg-latte border-t border-sand space-y-4">
                 <div class="flex items-center justify-between text-base">
-                    <span class="text-muted">Tạm tính (<span id="cart-total-qty">0</span> chiếc):</span>
-                    <span id="cart-total-price" class="font-serif text-2xl font-bold text-crimson">0đ</span>
+                    <span class="text-mocha">Tạm tính (<span id="cart-total-qty">0</span> chiếc):</span>
+                    <span id="cart-total-price" class="font-serif text-2xl font-bold text-espresso">0đ</span>
                 </div>
-
-                <div class="space-y-2.5">
-                    <input id="customer-name" type="text" placeholder="Tên của bạn (ví dụ: Minh Anh)" class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderBeige text-sm focus:outline-none focus:border-crimson">
-                    <input id="customer-note" type="text" placeholder="SĐT / Địa chỉ nhận hàng hoặc lời nhắn..." class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderBeige text-sm focus:outline-none focus:border-crimson">
-                </div>
-
-                <div class="grid grid-cols-1 gap-2.5 pt-1">
-                    <button onclick="copyOrderAndOpenIG()" class="w-full py-3.5 px-5 rounded-full bg-crimson hover:bg-crimsonDark text-paper text-sm font-medium transition-all shadow cursor-pointer flex items-center justify-center gap-2">
-                        <span>Sao chép đơn hàng &amp; Mở Instagram @by.mocviet</span>
+                <div class="grid grid-cols-1 gap-2.5">
+                    <button onclick="copyCartAndOpenIG()" class="w-full py-3.5 px-5 rounded-full bg-espresso hover:bg-espressoDark text-cream text-sm font-medium transition-colors shadow cursor-pointer">
+                        Sao chép giỏ &amp; Mở Instagram @by.mocviet
                     </button>
-                    <button onclick="copyOrderOnly()" class="w-full py-2.5 px-5 rounded-full border border-crimson/40 text-crimson hover:bg-crimson/10 text-xs font-medium transition-all cursor-pointer">
-                        Chỉ sao chép nội dung đơn hàng
+                    <button onclick="goToQuickOrderFromCart()" class="w-full py-2.5 px-5 rounded-full border border-espresso/40 text-espresso hover:bg-cream text-xs font-medium transition-colors cursor-pointer">
+                        Chuyển sang Form đặt hàng nhanh
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== THÔNG BÁO TOAST TINH TẾ ==================== -->
+    <!-- ==================== TOAST THÔNG BÁO ==================== -->
     <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-        <div id="toast-message" class="px-5 py-3 rounded-full bg-ink text-paper text-xs sm:text-sm font-medium shadow-xl border border-paper/15 flex items-center gap-2">
-        </div>
+        <div id="toast-message" class="px-5 py-3 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl border border-sand/30"></div>
     </div>
 
-    <!-- ==================== JAVASCRIPT DỮ LIỆU ẢNH THẬT & TƯƠNG TÁC ==================== -->
+    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        // 1. DỮ LIỆU 3 SẢN PHẨM CHÍNH THỨC KÈM 12 LINK ẢNH THẬT TỪ GITHUB
-        const LOGO_URL = 'https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true';
-
         const PRODUCTS = [
             {
                 id: 'tre-viet-nam',
                 name: 'Tre xanh Việt Nam',
                 author: 'Nguyễn Duy',
                 price: 20000,
-                accentColor: '#2E5A44',
                 fullQuote: '“Tre xanh / Xanh tự bao giờ? / Chuyện ngày xưa... / có bờ tre xanh.”',
-                description: 'Lấy cảm hứng từ bài thơ "Tre Việt Nam" của nhà thơ Nguyễn Duy. Bức tranh tái hiện lũy tre làng xanh mát bên con đường đất uốn lượn, những mầm măng non vươn lên dưới nắng sớm miền quê bình yên.',
-                audioTitle: 'Thanh âm: Tiếng gió rì rào qua lũy tre & sáo trúc quê hương',
-                notes: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25],
+                description: 'Lấy cảm hứng từ bài thơ "Tre Việt Nam" của nhà thơ Nguyễn Duy. Bức tranh tái hiện lũy tre làng xanh mát bên con đường đất uốn lượn cùng những mầm măng non dưới nắng sớm quê hương.',
                 images: [
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/trevn1.jpg?raw=true',
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/trevn2.PNG?raw=true',
@@ -594,10 +700,10 @@
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/trevn4.jpg?raw=true'
                 ],
                 angles: [
-                    'Góc 1: Ghim sách Tre xanh Việt Nam đặt trên trang sách mở',
-                    'Góc 2: Thiết kế 2 mặt song song (Mặt tranh minh họa & Mặt thơ QR)',
+                    'Góc 1: Ghim sách Tre xanh Việt Nam trên trang sách mở',
+                    'Góc 2: Thiết kế 2 mặt (Tranh màu nước & Thơ kèm mã QR)',
                     'Góc 3: Bộ 3 tác phẩm xếp dọc trên trang sách',
-                    'Góc 4: Toàn cảnh bộ sưu tập 3 mẫu đặt ngang trên trang sách'
+                    'Góc 4: Toàn cảnh bộ 3 mẫu đặt ngang'
                 ]
             },
             {
@@ -605,11 +711,8 @@
                 name: 'Qua Đèo Ngang',
                 author: 'Bà Huyện Thanh Quan',
                 price: 20000,
-                accentColor: '#B85D3B',
                 fullQuote: '“Dừng chân đứng lại, / trời, non, nước, / Một mảnh tình riêng, / ta với ta.”',
-                description: 'Khắc họa khung cảnh chiều tà bảng lảng khói sương nơi Đèo Ngang trong thi phẩm bất hủ của Bà Huyện Thanh Quan. Bóng người lữ khách lặng lẽ đứng trên triền núi ngắm vầng dương đỏ rực lặn sau dãy trùng sơn.',
-                audioTitle: 'Thanh âm: Tiếng đàn tranh trầm lắng & gió chiều Đèo Ngang',
-                notes: [440.00, 523.25, 659.25, 587.33, 440.00, 392.00],
+                description: 'Khắc họa chiều tà bảng lảng khói sương nơi Đèo Ngang của Bà Huyện Thanh Quan. Bóng người lữ khách lặng lẽ ngắm vầng dương lặn sau dãy trùng sơn gợi nỗi niềm hoài cổ sâu lắng.',
                 images: [
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/quadeo1.jpg?raw=true',
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/quadeo2.PNG?raw=true',
@@ -617,10 +720,10 @@
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/quadeo4.jpg?raw=true'
                 ],
                 angles: [
-                    'Góc 1: Ghim sách Qua Đèo Ngang đặt trên trang sách mở',
-                    'Góc 2: Thiết kế 2 mặt song song (Hoàng hôn Đèo Ngang & Thơ QR)',
-                    'Góc 3: Bộ 3 tác phẩm xếp dọc nổi bật Qua Đèo Ngang',
-                    'Góc 4: Toàn cảnh bộ sưu tập 3 mẫu trên trang sách'
+                    'Góc 1: Ghim sách Qua Đèo Ngang trên trang sách mở',
+                    'Góc 2: Thiết kế 2 mặt (Hoàng hôn Đèo Ngang & Thơ kèm QR)',
+                    'Góc 3: Bộ 3 tác phẩm xếp dọc trên trang sách',
+                    'Góc 4: Toàn cảnh bộ 3 mẫu đặt ngang'
                 ]
             },
             {
@@ -628,11 +731,8 @@
                 name: 'Búp sen xanh',
                 author: 'Sơn Tùng',
                 price: 20000,
-                accentColor: '#9E4760',
                 fullQuote: '“Mắt mù / không đáng sợ / bằng mắt sáng / mà tim mù.”',
-                description: 'Gợi nhớ tiểu thuyết lịch sử "Búp sen xanh" của nhà văn Sơn Tùng. Đầm sen hồng nở rộ tinh khôi đón ánh bình minh vàng ấm áp, cùng câu trích dẫn sâu sắc nhắc nhở về ánh sáng của trái tim nhân hậu.',
-                audioTitle: 'Thanh âm: Giai điệu bình minh trên đầm sen & đàn bầu dịu êm',
-                notes: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33],
+                description: 'Gợi nhớ tác phẩm "Búp sen xanh" của nhà văn Sơn Tùng. Đầm sen hồng tinh khôi đón ánh bình minh ấm áp cùng câu trích dẫn sâu sắc nhắc nhở về ánh sáng của trái tim nhân hậu.',
                 images: [
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/bupsen1.jpg?raw=true',
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/bupsen2.jpg?raw=true',
@@ -640,210 +740,165 @@
                     'https://github.com/KanKenKu/mocviet-assets/blob/main/bupsen4.jpg?raw=true'
                 ],
                 angles: [
-                    'Góc 1: Ghim sách Búp sen xanh đặt trên trang sách mở',
-                    'Góc 2: Thiết kế 2 mặt song song (Đầm sen bình minh & Trích dẫn QR)',
-                    'Góc 3: Bộ 3 tác phẩm xếp dọc nổi bật Búp sen xanh',
-                    'Góc 4: Toàn cảnh bộ sưu tập 3 mẫu đặt ngang trên trang sách'
+                    'Góc 1: Ghim sách Búp sen xanh trên trang sách mở',
+                    'Góc 2: Thiết kế 2 mặt (Đầm sen bình minh & Trích dẫn kèm QR)',
+                    'Góc 3: Bộ 3 tác phẩm xếp dọc trên trang sách',
+                    'Góc 4: Toàn cảnh bộ 3 mẫu đặt ngang'
                 ]
             }
         ];
 
-        // 2. RENDER 3 THẺ SẢN PHẨM TRÊN TRANG CHỦ VỚI BỘ CHỌN 4 ẢNH THẬT
+        // Dữ liệu Đánh giá mặc định
+        let reviews = [
+            {
+                name: 'Minh Anh',
+                product: 'Combo 3 mẫu Mộc Việt',
+                stars: 5,
+                date: '2 ngày trước',
+                content: 'Giấy dày dặn và mịn tay hơn mình nghĩ rất nhiều. Tông màu hoài cổ đặt vào sách đọc cực kỳ hợp, mặt sau in thơ sắc nét và quét mã QR rất nhạy.'
+            },
+            {
+                name: 'Hoàng Nam',
+                product: 'Qua Đèo Ngang',
+                stars: 5,
+                date: '5 ngày trước',
+                content: 'Mình thích nhất mẫu Qua Đèo Ngang vì ánh hoàng hôn trầm ấm và hai câu thơ cuối rất lắng đọng. Giá 20k/chiếc quá hợp lý cho một chiếc bookmark có tâm như vậy.'
+            },
+            {
+                name: 'Thu Hà',
+                product: 'Tre xanh Việt Nam',
+                stars: 5,
+                date: '1 tuần trước',
+                content: 'Mua cả bộ 3 chiếc để tặng bạn thân mê đọc sách, bạn mình thích mê luôn. Mã QR phía sau rất tiện, mở ra đọc thêm câu chuyện về tác phẩm cực ý nghĩa.'
+            }
+        ];
+
+        // Dữ liệu Hỏi đáp (FAQ)
+        const FAQS = [
+            {
+                q: 'Mỗi chiếc ghim sách có giá bao nhiêu?',
+                a: 'Cả 3 mẫu Tre xanh Việt Nam, Qua Đèo Ngang và Búp sen xanh đều đồng giá 20.000đ/chiếc.'
+            },
+            {
+                q: 'Chất liệu và kích thước của bookmark như thế nào?',
+                a: 'Bookmark có kích thước chuẩn 5cm × 15cm, in trên giấy mỹ thuật dày dặn 350gsm và cán màng mờ nhẹ giúp bền màu, chống ẩm nhẹ và êm tay khi kẹp sách.'
+            },
+            {
+                q: 'Làm thế nào để quét mã QR ở mặt sau?',
+                a: 'Bạn chỉ cần lật mặt sau chiếc ghim, mở Camera mặc định của điện thoại (hoặc Zalo), đưa mã QR vào khung hình ở nơi đủ sáng rồi chạm vào liên kết hiện ra.'
+            },
+            {
+                q: 'Mộc Việt có bán theo combo không?',
+                a: 'Có. Bạn có thể chọn nhanh Combo trọn bộ 3 mẫu (Tre xanh Việt Nam, Qua Đèo Ngang, Búp sen xanh) với tổng giá 60.000đ ngay tại mục Bộ sưu tập hoặc Form Đặt hàng nhanh.'
+            },
+            {
+                q: 'Thời gian giao hàng mất bao lâu?',
+                a: 'Sau khi xác nhận đơn qua Instagram @by.mocviet, đơn hàng sẽ được đóng gói và gửi đi trong 1–2 ngày làm việc. Thời gian nhận hàng dự kiến từ 2–4 ngày tùy khu vực.'
+            },
+            {
+                q: 'Mộc Việt có nhận in theo yêu cầu hoặc gói quà tặng không?',
+                a: 'Có hỗ trợ gói quà tặng/viết thiệp theo lời nhắn của bạn. Với nhu cầu đặt số lượng lớn hoặc in riêng, bạn cứ nhắn trực tiếp Instagram @by.mocviet để tụi mình tư vấn nhé.'
+            }
+        ];
+
+        // 1. RENDER BỘ SƯU TẬP
         const cardAngles = [0, 0, 0];
 
-        function renderProductCards() {
+        function renderProducts() {
             const grid = document.getElementById('products-grid');
             grid.innerHTML = PRODUCTS.map((p, idx) => {
-                const currentImg = p.images[cardAngles[idx]];
-                const isDualSheet = cardAngles[idx] === 1;
+                const isDual = cardAngles[idx] === 1;
                 return `
-                <article class="bg-paper rounded-3xl border border-borderBeige overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                    <!-- Khung hiển thị ảnh thật 4 góc nhìn -->
-                    <div class="relative aspect-square bg-paperWarm overflow-hidden group cursor-pointer" onclick="openProductModal(${idx})">
-                        <img src="${currentImg}"
-                             alt="${p.name} - Góc nhìn ${cardAngles[idx] + 1}"
-                             onerror="this.src='https://placehold.co/600x600/F2ECE1/6B1D1D?text=${encodeURIComponent(p.name)}'"
-                             class="w-full h-full ${isDualSheet ? 'object-contain p-2' : 'object-cover'} transition-transform duration-500 group-hover:scale-105">
-                        
-                        <!-- Nhãn giá 20.000đ -->
-                        <div class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full bg-paper/95 backdrop-blur-xs border border-borderBeige text-crimson font-serif font-bold text-base shadow-xs">
+                <article class="bg-cream rounded-3xl border border-sand overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-square bg-latte/50 overflow-hidden group cursor-pointer" onclick="openProductModal(${idx})">
+                        <img src="${p.images[cardAngles[idx]]}"
+                             alt="${p.name} - Ảnh ${cardAngles[idx] + 1}"
+                             onerror="this.src='https://placehold.co/600x600/E6D8C3/4A3728?text=${encodeURIComponent(p.name)}'"
+                             class="w-full h-full ${isDual ? 'object-contain p-2' : 'object-cover'} transition-transform duration-500 group-hover:scale-105">
+
+                        <div class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full bg-cream/95 border border-sand text-espresso font-serif font-bold text-base shadow-2xs">
                             20.000đ
                         </div>
 
-                        <!-- Nút chuyển nhanh giữa ảnh trên sách và ảnh 2 mặt -->
-                        <button type="button" onclick="event.stopPropagation(); switchCardAngle(${idx}, cardAngles[${idx}] === 1 ? 0 : 1)"
-                                class="absolute top-3.5 right-3.5 px-3 py-1.5 rounded-full bg-ink/80 hover:bg-crimson text-paper text-[11px] font-medium backdrop-blur-xs transition-colors cursor-pointer">
-                            ${cardAngles[idx] === 1 ? 'Xem trên sách' : 'Xem 2 mặt'}
+                        <button type="button" onclick="event.stopPropagation(); openProductModal(${idx})"
+                                class="absolute top-3.5 right-3.5 px-3 py-1.5 rounded-full bg-espresso/85 hover:bg-espresso text-cream text-[11px] font-medium transition-colors cursor-pointer">
+                            Phóng to
                         </button>
 
-                        <!-- 4 nút chuyển đổi 4 góc ảnh thật -->
-                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-paper/92 backdrop-blur-xs px-3 py-1.5 rounded-full border border-borderBeige shadow-xs" onclick="event.stopPropagation()">
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-cream/95 px-3 py-1.5 rounded-full border border-sand shadow-2xs" onclick="event.stopPropagation()">
                             ${[0, 1, 2, 3].map(aIdx => `
                                 <button type="button" onclick="switchCardAngle(${idx}, ${aIdx})"
-                                        title="Xem ảnh ${aIdx + 1}"
-                                        class="w-6 h-6 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${cardAngles[idx] === aIdx ? 'bg-crimson text-paper' : 'text-ink/75 hover:bg-paperWarm'}">
+                                        class="w-6 h-6 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${cardAngles[idx] === aIdx ? 'bg-espresso text-cream' : 'text-espresso/70 hover:bg-latte'}">
                                     ${aIdx + 1}
                                 </button>
                             `).join('')}
                         </div>
                     </div>
 
-                    <!-- Thông tin sản phẩm -->
-                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
                         <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs uppercase tracking-[0.18em] text-crimson font-semibold">${p.author}</span>
-                                <span class="text-[11px] text-muted">Ảnh ${cardAngles[idx] + 1}/4</span>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="uppercase tracking-[0.16em] text-mocha font-semibold">${p.author}</span>
+                                <span class="text-mocha/80">Ảnh ${cardAngles[idx] + 1}/4</span>
                             </div>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink hover:text-crimson transition-colors cursor-pointer" onclick="openProductModal(${idx})">
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso cursor-pointer hover:text-mocha transition-colors" onclick="openProductModal(${idx})">
                                 ${p.name}
                             </h3>
-                            <p class="font-calligraphy text-xl text-crimson/90 pt-1">
+                            <p class="font-calligraphy text-xl text-espresso/90 pt-1">
                                 ${p.fullQuote}
                             </p>
                         </div>
 
-                        <div class="pt-3 border-t border-borderBeige flex items-center gap-2.5">
-                            <button onclick="openProductModal(${idx})" class="px-4 py-2.5 rounded-full border border-borderBeige hover:border-crimson bg-paperWarm/70 text-ink text-xs font-medium transition-colors cursor-pointer">
-                                Phóng to &amp; Chi tiết
+                        <div class="pt-3 border-t border-sand/60 flex items-center gap-2.5">
+                            <button onclick="addToCart(${idx}, 1)" class="flex-1 py-2.5 px-3 rounded-full bg-espresso hover:bg-espressoDark text-cream text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                                Thêm vào giỏ
                             </button>
-                            <button onclick="addToCart(${idx}, 1)" class="flex-1 py-2.5 px-4 rounded-full bg-crimson hover:bg-crimsonDark text-paper text-xs sm:text-sm font-medium transition-colors shadow-xs cursor-pointer">
-                                Thêm vào giỏ - 20.000đ
+                            <button onclick="buyNowQuickOrder(${idx})" class="px-4 py-2.5 rounded-full border border-espresso/40 hover:border-espresso bg-latte/60 hover:bg-latte text-espresso text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                                Đặt ngay
                             </button>
                         </div>
                     </div>
-                </article>
-                `;
+                </article>`;
             }).join('');
         }
 
         function switchCardAngle(prodIdx, angleIdx) {
             cardAngles[prodIdx] = angleIdx;
-            renderProductCards();
+            renderProducts();
         }
 
-        // 3. KHU VỰC TƯƠNG TÁC LẬT THẺ 3D & PHÁT ÂM THANH WEB AUDIO API
-        let currentInteractiveIdx = 0;
-        let isCardFlipped = false;
-        let audioCtx = null;
-        let audioTimer = null;
-        let isPlayingAudio = false;
+        // 2. XEM TRƯỚC & LẬT 2 MẶT Ở PHẦN HDSD QR (KHÔNG ÂM THANH)
+        let isDualFlipped = false;
+        function selectPreviewDual(idx) {
+            isDualFlipped = false;
+            document.getElementById('dual-flip-inner').classList.remove('is-flipped');
+            document.getElementById('dual-flip-label').textContent = 'Lật sang mặt sau (Xem vị trí QR)';
 
-        function selectInteractiveProduct(idx) {
-            currentInteractiveIdx = idx;
-            isCardFlipped = false;
-            document.getElementById('interactive-flip-inner').classList.remove('is-flipped');
-            document.getElementById('flip-btn-label').textContent = 'Lật sang mặt sau (Thơ & QR)';
-
-            // Cập nhật trạng thái tab
-            document.querySelectorAll('.inter-tab').forEach((btn, i) => {
-                if (i === idx) {
-                    btn.className = 'inter-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer bg-crimson text-paper shadow-sm';
-                } else {
-                    btn.className = 'inter-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer bg-paperWarm text-ink border border-borderBeige hover:border-crimson';
-                }
+            document.querySelectorAll('.dual-tab').forEach((btn, i) => {
+                btn.className = i === idx
+                    ? 'dual-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer bg-espresso text-cream'
+                    : 'dual-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer bg-latte text-espresso border border-sand';
             });
 
-            const p = PRODUCTS[idx];
-            // Gán ảnh thiết kế 2 mặt thật (images[1]) cho mặt trước và mặt sau của thẻ 3D
-            const dualImageUrl = p.images[1];
-            document.getElementById('interactive-front-img').src = dualImageUrl;
-            document.getElementById('interactive-back-img').src = dualImageUrl;
-
-            document.getElementById('inter-author').textContent = `Cảm hứng: ${p.author}`;
-            document.getElementById('inter-title').textContent = p.name;
-            document.getElementById('inter-quote').textContent = p.fullQuote;
-            document.getElementById('inter-desc').textContent = p.description;
-            document.getElementById('inter-audio-title').textContent = p.audioTitle;
-
-            if (isPlayingAudio) stopPreviewAudio();
+            const url = PRODUCTS[idx].images[1];
+            document.getElementById('dual-front-img').src = url;
+            document.getElementById('dual-back-img').src = url;
         }
 
-        function flipInteractiveCard() {
-            isCardFlipped = !isCardFlipped;
-            const inner = document.getElementById('interactive-flip-inner');
-            const label = document.getElementById('flip-btn-label');
-            if (isCardFlipped) {
+        function flipDualCard() {
+            isDualFlipped = !isDualFlipped;
+            const inner = document.getElementById('dual-flip-inner');
+            const label = document.getElementById('dual-flip-label');
+            if (isDualFlipped) {
                 inner.classList.add('is-flipped');
                 label.textContent = 'Lật về mặt trước (Tranh minh họa)';
             } else {
                 inner.classList.remove('is-flipped');
-                label.textContent = 'Lật sang mặt sau (Thơ & QR)';
+                label.textContent = 'Lật sang mặt sau (Xem vị trí QR)';
             }
         }
 
-        function togglePreviewAudio() {
-            if (isPlayingAudio) {
-                stopPreviewAudio();
-            } else {
-                startPreviewAudio();
-            }
-        }
-
-        function startPreviewAudio() {
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-
-                isPlayingAudio = true;
-                document.getElementById('play-btn-text').textContent = 'Đang phát thanh âm • Dừng';
-                const vis = document.getElementById('sound-visualizer');
-                vis.classList.remove('hidden');
-                vis.classList.add('flex');
-
-                const notes = PRODUCTS[currentInteractiveIdx].notes;
-                let step = 0;
-
-                const playPluck = (freq) => {
-                    if (!isPlayingAudio) return;
-                    const now = audioCtx.currentTime;
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now);
-
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.06);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
-
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(now);
-                    osc.stop(now + 1.45);
-                };
-
-                playPluck(notes[0]);
-                audioTimer = setInterval(() => {
-                    step = (step + 1) % notes.length;
-                    playPluck(notes[step]);
-                }, 750);
-
-                showToast('Đang phát giai điệu dân tộc từ mã QR...');
-            } catch (e) {
-                showToast('Trình duyệt chưa hỗ trợ phát âm thanh tự động.');
-            }
-        }
-
-        function stopPreviewAudio() {
-            isPlayingAudio = false;
-            if (audioTimer) clearInterval(audioTimer);
-            document.getElementById('play-btn-text').textContent = 'Chạm nghe âm thanh / Quét QR';
-            const vis = document.getElementById('sound-visualizer');
-            vis.classList.add('hidden');
-            vis.classList.remove('flex');
-        }
-
-        function addCurrentInteractiveToCart() {
-            addToCart(currentInteractiveIdx, 1);
-        }
-
-        // 4. MODAL CHI TIẾT SẢN PHẨM & LIGHTBOX XEM 4 ẢNH THẬT
+        // 3. MODAL LIGHTBOX 4 ẢNH THẬT
         let modalProductIdx = 0;
         let modalAngleIdx = 0;
         let modalQty = 1;
@@ -864,7 +919,6 @@
             const modal = document.getElementById('product-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-
             renderModalGallery();
         }
 
@@ -876,23 +930,15 @@
 
         function renderModalGallery() {
             const p = PRODUCTS[modalProductIdx];
-            const mainImg = document.getElementById('modal-main-img');
-            mainImg.src = p.images[modalAngleIdx];
-            mainImg.alt = p.angles[modalAngleIdx];
+            document.getElementById('modal-main-img').src = p.images[modalAngleIdx];
             document.getElementById('modal-angle-caption').textContent = p.angles[modalAngleIdx];
 
-            const thumbsContainer = document.getElementById('modal-thumbnails');
-            thumbsContainer.innerHTML = p.images.map((imgUrl, aIdx) => `
-                <button type="button" onclick="selectModalAngle(${aIdx})"
-                        class="aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-paperWarm ${modalAngleIdx === aIdx ? 'border-crimson scale-102 shadow-sm' : 'border-borderBeige opacity-75 hover:opacity-100'}">
-                    <img src="${imgUrl}" alt="Thumbnail ${aIdx + 1}" class="w-full h-full object-cover">
+            document.getElementById('modal-thumbnails').innerHTML = p.images.map((url, aIdx) => `
+                <button type="button" onclick="modalAngleIdx = ${aIdx}; renderModalGallery();"
+                        class="aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-latte/50 ${modalAngleIdx === aIdx ? 'border-espresso shadow-xs' : 'border-sand opacity-75 hover:opacity-100'}">
+                    <img src="${url}" alt="Ảnh ${aIdx + 1}" class="w-full h-full object-cover">
                 </button>
             `).join('');
-        }
-
-        function selectModalAngle(aIdx) {
-            modalAngleIdx = aIdx;
-            renderModalGallery();
         }
 
         function changeModalQty(delta) {
@@ -906,47 +952,111 @@
             closeProductModal();
         }
 
-        // 5. QUẢN LÝ GIỎ HÀNG & ĐẶT HÀNG QUA INSTAGRAM @BY.MOCVIET
+        // 4. FORM ĐẶT HÀNG NHANH
+        let quickQtys = [0, 0, 0];
+
+        function renderQuickOrderProducts() {
+            const container = document.getElementById('quick-order-products');
+            container.innerHTML = PRODUCTS.map((p, idx) => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream border border-sand">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${p.images[0]}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover border border-sand/60 shrink-0">
+                        <div class="min-w-0">
+                            <p class="font-serif text-base font-bold text-espresso truncate">${p.name}</p>
+                            <p class="text-xs text-mocha">20.000đ / chiếc</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-latte/70 rounded-full border border-sand px-2 py-1 shrink-0">
+                        <button type="button" onclick="changeQuickQty(${idx}, -1)" class="w-7 h-7 font-bold text-espresso cursor-pointer">−</button>
+                        <span class="w-5 text-center text-sm font-semibold text-espresso">${quickQtys[idx]}</span>
+                        <button type="button" onclick="changeQuickQty(${idx}, 1)" class="w-7 h-7 font-bold text-espresso cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+            updateQuickOrderSummary();
+        }
+
+        function changeQuickQty(idx, delta) {
+            quickQtys[idx] = Math.max(0, quickQtys[idx] + delta);
+            renderQuickOrderProducts();
+        }
+
+        function applyQuickCombo() {
+            quickQtys = [1, 1, 1];
+            renderQuickOrderProducts();
+            showToast('Đã chọn nhanh Combo 3 mẫu (60.000đ)');
+        }
+
+        function buyNowQuickOrder(idx) {
+            quickQtys[idx] = Math.max(1, quickQtys[idx] + 1);
+            renderQuickOrderProducts();
+            document.getElementById('dat-hang-nhanh').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateQuickOrderSummary() {
+            const totalQty = quickQtys.reduce((a, b) => a + b, 0);
+            const totalPrice = totalQty * 20000;
+            document.getElementById('qo-total-qty').textContent = `${totalQty} chiếc`;
+            document.getElementById('qo-total-price').textContent = formatVND(totalPrice);
+
+            const name = document.getElementById('qo-name').value.trim() || '[Chưa nhập tên]';
+            const phone = document.getElementById('qo-phone').value.trim() || '[Chưa nhập SĐT]';
+            const address = document.getElementById('qo-address').value.trim() || '[Chưa nhập địa chỉ]';
+            const note = document.getElementById('qo-note').value.trim();
+
+            const itemLines = PRODUCTS
+                .map((p, i) => quickQtys[i] > 0 ? `- ${p.name}: ${quickQtys[i]} chiếc (${formatVND(quickQtys[i] * 20000)})` : null)
+                .filter(Boolean);
+
+            const text = itemLines.length === 0
+                ? 'Vui lòng chọn ít nhất 1 mẫu ghim sách ở bên trái.'
+                : `Chào Mộc Việt (@by.mocviet), mình muốn đặt hàng:\n${itemLines.join('\n')}\nTổng cộng: ${formatVND(totalPrice)}\nNgười nhận: ${name}\nSĐT: ${phone}\nĐịa chỉ: ${address}${note ? `\nGhi chú: ${note}` : ''}`;
+
+            document.getElementById('qo-preview-text').value = text;
+        }
+
+        function copyQuickOrder() {
+            const totalQty = quickQtys.reduce((a, b) => a + b, 0);
+            if (totalQty === 0) {
+                showToast('Vui lòng chọn số lượng ít nhất 1 mẫu ghim sách.');
+                return;
+            }
+            copyText(document.getElementById('qo-preview-text').value);
+            showToast('Đã sao chép nội dung đơn hàng! Dán gửi @by.mocviet nhé.');
+        }
+
+        // 5. GIỎ HÀNG
         let cart = [];
 
-        function formatVND(amount) {
-            return amount.toLocaleString('vi-VN') + 'đ';
+        function formatVND(n) {
+            return n.toLocaleString('vi-VN') + 'đ';
         }
 
         function addToCart(prodIdx, qty = 1) {
             const p = PRODUCTS[prodIdx];
-            const existing = cart.find(item => item.id === p.id);
-            if (existing) {
-                existing.qty += qty;
-            } else {
-                cart.push({ id: p.id, prodIdx, name: p.name, price: p.price, image: p.images[0], qty });
-            }
+            const found = cart.find(i => i.id === p.id);
+            if (found) found.qty += qty;
+            else cart.push({ id: p.id, prodIdx, name: p.name, price: p.price, image: p.images[0], qty });
             updateCartUI();
-            showToast(`Đã thêm "${p.name}" vào giỏ hàng Mộc Việt`);
+            showToast(`Đã thêm "${p.name}" vào giỏ hàng`);
         }
 
         function addComboToCart() {
-            PRODUCTS.forEach((_, idx) => {
-                const p = PRODUCTS[idx];
-                const existing = cart.find(item => item.id === p.id);
-                if (existing) {
-                    existing.qty += 1;
-                } else {
-                    cart.push({ id: p.id, prodIdx: idx, name: p.name, price: p.price, image: p.images[0], qty: 1 });
-                }
+            PRODUCTS.forEach((p, idx) => {
+                const found = cart.find(i => i.id === p.id);
+                if (found) found.qty += 1;
+                else cart.push({ id: p.id, prodIdx: idx, name: p.name, price: p.price, image: p.images[0], qty: 1 });
             });
             updateCartUI();
             toggleCart(true);
-            showToast('Đã thêm trọn bộ 3 chiếc ghim Mộc Việt (60.000đ)');
+            showToast('Đã thêm Combo 3 mẫu (60.000đ) vào giỏ hàng');
         }
 
         function updateCartItemQty(id, delta) {
             const item = cart.find(i => i.id === id);
             if (!item) return;
             item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== id);
-            }
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
             updateCartUI();
         }
 
@@ -963,104 +1073,150 @@
         }
 
         function updateCartUI() {
-            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-            const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
             document.getElementById('cart-badge').textContent = totalQty;
             document.getElementById('cart-total-qty').textContent = totalQty;
             document.getElementById('cart-total-price').textContent = formatVND(totalPrice);
 
-            const container = document.getElementById('cart-items-container');
+            const box = document.getElementById('cart-items-container');
             if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-14 space-y-3">
-                        <p class="font-serif text-xl text-ink">Giỏ hàng của bạn đang trống</p>
-                        <p class="text-xs text-muted">Hãy chọn cho mình một chiếc ghim sách mang đậm dấu ấn văn chương Việt nhé.</p>
-                    </div>
-                `;
+                box.innerHTML = `<div class="text-center py-12 space-y-2"><p class="font-serif text-xl text-espresso">Giỏ hàng đang trống</p><p class="text-xs text-mocha">Hãy chọn chiếc ghim sách yêu thích của bạn nhé.</p></div>`;
                 return;
             }
-
-            container.innerHTML = cart.map(item => `
-                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-paperWarm/80 border border-borderBeige">
-                    <div class="w-14 h-14 rounded-xl overflow-hidden bg-white border border-borderBeige shrink-0">
-                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
-                    </div>
+            box.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-latte/60 border border-sand">
+                    <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover border border-sand/60 shrink-0">
                     <div class="flex-1 min-w-0">
-                        <h4 class="font-serif text-lg font-bold text-ink truncate">${item.name}</h4>
-                        <p class="text-xs text-crimson font-medium">${formatVND(item.price)} / chiếc</p>
+                        <h4 class="font-serif text-base font-bold text-espresso truncate">${item.name}</h4>
+                        <p class="text-xs text-mocha">${formatVND(item.price)} / chiếc</p>
                     </div>
-                    <div class="flex items-center gap-1.5 bg-paper rounded-full border border-borderBeige px-2 py-1">
-                        <button onclick="updateCartItemQty('${item.id}', -1)" class="w-6 h-6 text-sm font-bold text-ink hover:text-crimson cursor-pointer">−</button>
+                    <div class="flex items-center gap-1.5 bg-cream rounded-full border border-sand px-2 py-1">
+                        <button onclick="updateCartItemQty('${item.id}', -1)" class="w-6 h-6 font-bold text-espresso cursor-pointer">−</button>
                         <span class="w-5 text-center text-xs font-semibold">${item.qty}</span>
-                        <button onclick="updateCartItemQty('${item.id}', 1)" class="w-6 h-6 text-sm font-bold text-ink hover:text-crimson cursor-pointer">+</button>
+                        <button onclick="updateCartItemQty('${item.id}', 1)" class="w-6 h-6 font-bold text-espresso cursor-pointer">+</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        function buildOrderSummaryText() {
-            if (cart.length === 0) return null;
-            const name = document.getElementById('customer-name').value.trim() || 'Khách yêu sách';
-            const note = document.getElementById('customer-note').value.trim() || 'Chưa ghi chú';
-            const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-            const lines = cart.map(i => `- ${i.name}: ${i.qty} chiếc (${formatVND(i.price * i.qty)})`).join('\n');
-            return `Chào Mộc Việt (@by.mocviet), mình muốn đặt ghim sách:\n${lines}\nTổng cộng: ${formatVND(totalPrice)}\nNgười nhận: ${name}\nGhi chú/Địa chỉ: ${note}`;
+        function copyCartAndOpenIG() {
+            if (cart.length === 0) {
+                showToast('Giỏ hàng đang trống.');
+                return;
+            }
+            const lines = cart.map(i => `- ${i.name}: ${i.qty} chiếc (${formatVND(i.qty * i.price)})`).join('\n');
+            const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+            copyText(`Chào Mộc Việt (@by.mocviet), mình muốn đặt:\n${lines}\nTổng cộng: ${formatVND(total)}`);
+            showToast('Đã sao chép giỏ hàng! Đang mở Instagram @by.mocviet...');
+            setTimeout(() => window.open('https://www.instagram.com/by.mocviet', '_blank', 'noopener,noreferrer'), 600);
         }
 
-        function copyTextFallback(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
+        function goToQuickOrderFromCart() {
+            cart.forEach(item => { quickQtys[item.prodIdx] = item.qty; });
+            renderQuickOrderProducts();
+            toggleCart(false);
+            document.getElementById('dat-hang-nhanh').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. FEEDBACK & ĐÁNH GIÁ
+        let selectedStars = 5;
+
+        function renderReviews() {
+            const list = document.getElementById('reviews-list');
+            list.innerHTML = reviews.map(r => `
+                <div class="bg-cream rounded-2xl p-6 border border-sand shadow-2xs flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-espresso text-sm tracking-widest">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+                            <span class="text-[11px] text-mocha">${r.date}</span>
+                        </div>
+                        <p class="text-sm text-espresso/85 leading-relaxed font-light italic">“${r.content}”</p>
+                    </div>
+                    <div class="pt-3 border-t border-sand/50">
+                        <p class="font-serif text-base font-bold text-espresso">${r.name}</p>
+                        <p class="text-xs text-mocha">Đã mua: ${r.product}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setReviewStars(n) {
+            selectedStars = n;
+            document.querySelectorAll('#star-selector span').forEach((el, idx) => {
+                el.textContent = idx < n ? '★' : '☆';
+            });
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('rv-name').value.trim();
+            const product = document.getElementById('rv-product').value;
+            const content = document.getElementById('rv-content').value.trim();
+            if (!name || !content) return;
+
+            reviews.unshift({ name, product, stars: selectedStars, date: 'Vừa xong', content });
+            renderReviews();
+            e.target.reset();
+            setReviewStars(5);
+            showToast('Cảm ơn bạn đã gửi đánh giá cho Mộc Việt!');
+        }
+
+        // 7. FAQ ACCORDION
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = FAQS.map((f, i) => `
+                <div class="faq-item bg-latte/60 border border-sand rounded-2xl overflow-hidden ${i === 0 ? 'open' : ''}">
+                    <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                        <span class="font-serif text-lg font-bold text-espresso">${f.q}</span>
+                        <span class="faq-chevron text-mocha transition-transform duration-300 shrink-0">▼</span>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-sm text-espresso/80 leading-relaxed font-light">${f.a}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 8. TIỆN ÍCH CHUNG
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
             document.execCommand('copy');
-            document.body.removeChild(textarea);
+            document.body.removeChild(ta);
         }
 
-        function copyOrderOnly() {
-            const summary = buildOrderSummaryText();
-            if (!summary) {
-                showToast('Vui lòng chọn ít nhất 1 chiếc ghim vào giỏ hàng.');
-                return;
-            }
-            copyTextFallback(summary);
-            showToast('Đã sao chép đơn hàng! Bạn có thể dán gửi cho @by.mocviet.');
+        function copyInstagramHandle() {
+            copyText('@by.mocviet');
+            showToast('Đã sao chép handle @by.mocviet');
         }
 
-        function copyOrderAndOpenIG() {
-            const summary = buildOrderSummaryText();
-            if (!summary) {
-                showToast('Vui lòng chọn ít nhất 1 chiếc ghim vào giỏ hàng.');
-                return;
-            }
-            copyTextFallback(summary);
-            showToast('Đã sao chép đơn hàng! Đang mở Instagram @by.mocviet...');
-            setTimeout(() => {
-                window.open('https://www.instagram.com/by.mocviet', '_blank', 'noopener,noreferrer');
-            }, 650);
-        }
-
-        // 6. THÔNG BÁO TOAST & KHỞI TẠO
-        let toastTimeout = null;
+        let toastTimer = null;
         function showToast(msg) {
             const box = document.getElementById('toast-box');
-            const text = document.getElementById('toast-message');
-            text.textContent = msg;
+            document.getElementById('toast-message').textContent = msg;
             box.classList.remove('opacity-0', 'translate-y-3');
             box.classList.add('opacity-100', 'translate-y-0');
-
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 box.classList.add('opacity-0', 'translate-y-3');
                 box.classList.remove('opacity-100', 'translate-y-0');
             }, 3000);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderProductCards();
+            renderProducts();
+            renderQuickOrderProducts();
+            renderReviews();
+            renderFAQs();
         });
     </script>
 </body>
