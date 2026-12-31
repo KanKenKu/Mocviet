@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mộc Việt — Một chiếc ghim, hai cách chạm.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5EFE6',
+            milk: '#E6D8C3',
+            sand: '#C4A98C',
+            mocha: '#8B6F52',
+            espresso: '#4A3728',
+            brand: '#6B1D1D'
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Times New Roman', 'serif'],
+            sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .logo-blend { mix-blend-mode: multiply; }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased">
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-sand">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true" alt="Logo Mộc Việt" class="h-10 w-auto logo-blend" />
+        <div>
+          <div class="font-serif font-bold tracking-[0.14em] text-lg leading-none">MỘC VIỆT</div>
+          <div class="text-xs text-mocha">@by.mocviet</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#tuyen-ngon" class="hover:text-mocha">Tuyên ngôn</a>
+        <a href="#bo-suu-tap" class="hover:text-mocha">Bộ sưu tập</a>
+        <a href="#hdsd-qr" class="hover:text-mocha">HDSD QR</a>
+        <a href="#dat-hang" class="hover:text-mocha">Đặt hàng nhanh</a>
+        <a href="#danh-gia" class="hover:text-mocha">Đánh giá & FAQ</a>
+        <a href="#phap-ly" class="hover:text-mocha">Pháp lý</a>
+      </nav>
+      <a href="#dat-hang" class="px-4 py-2 rounded-lg bg-espresso text-cream text-sm font-semibold hover:bg-mocha transition">
+        Đặt hàng (<span id="headerCartCount">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10 items-center">
+    <div class="space-y-5">
+      <p class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Thương hiệu ghim sách văn hóa</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight">Một chiếc ghim, hai cách chạm.</h1>
+      <p class="text-mocha text-base leading-relaxed">
+        Bộ 3 mẫu ghim sách <strong>Tre xanh Việt Nam</strong>, <strong>Qua Đèo Ngang</strong> và <strong>Búp sen xanh</strong> — đồng giá <strong>20.000đ/chiếc</strong> (combo 3 mẫu <strong>50.000đ</strong>), kết hợp tranh minh họa hai mặt và mã QR trải nghiệm.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="#dat-hang" class="px-5 py-3 rounded-xl bg-espresso text-cream font-semibold hover:bg-mocha transition">Đặt hàng nhanh</a>
+        <a href="https://www.instagram.com/by.mocviet/" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-sand bg-milk text-espresso font-semibold hover:bg-sand/40 transition">Instagram @by.mocviet</a>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-milk border border-sand p-4 shadow-sm">
+      <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/trevn4.jpg?raw=true" alt="Bộ 3 ghim sách Mộc Việt" class="w-full h-80 object-cover rounded-xl" />
+    </div>
+  </section>
+
+  <section id="tuyen-ngon" class="bg-milk border-y border-sand py-14">
+    <div class="max-w-4xl mx-auto px-4 space-y-5">
+      <div class="text-center space-y-2">
+        <p class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Tuyên ngôn thương hiệu</p>
+        <h2 class="font-serif text-3xl font-bold">TUYÊN NGÔN THƯƠNG HIỆU MỘC VIỆT</h2>
+        <p class="font-serif italic text-mocha">MỘT CHIẾC GHIM, HAI CÁCH CHẠM</p>
+      </div>
+      <div class="space-y-4 text-sm sm:text-base leading-relaxed text-espresso/95">
+        <p>Mộc Việt ra đời từ tình yêu dành cho văn chương và những giá trị văn hóa truyền thống của dân tộc. Chúng tôi tin rằng, mỗi trang sách không chỉ lưu giữ con chữ, mà còn chứa đựng bóng dáng quê hương, tiếng nói cha ông và những nét đẹp đã bồi đắp nên tâm hồn người Việt qua bao thế hệ.</p>
+        <p>Với mong muốn đưa văn hóa dân tộc đến gần hơn với đời sống hiện đại, Mộc Việt lựa chọn chiếc bookmark làm cầu nối giữa văn chương và con người. Một chiếc ghim nhỏ bé, nhưng mang hai cách chạm: chạm vào từng trang sách, lưu giữ những dòng chữ còn dang dở; và chạm đến tâm hồn, khơi gợi tình yêu văn chương cùng niềm tự hào về bản sắc Việt.</p>
+        <p>Chúng tôi không chỉ mong muốn tạo nên một sản phẩm hữu ích, mà còn muốn gửi gắm vào đó những câu chuyện về non sông, lịch sử và con người Việt Nam. Bởi gìn giữ văn hóa không nhất thiết phải bắt đầu từ những điều lớn lao, mà có thể khởi nguồn từ một trang sách, một dấu ghim và sự trân trọng dành cho những giá trị thân thuộc.</p>
+        <p>Mộc Việt tin rằng văn hóa không chỉ thuộc về quá khứ để ngợi ca, mà cần được tiếp nối, nâng niu và lan tỏa trong hiện tại.</p>
+      </div>
+      <div class="mt-10 pt-8 border-t border-sand text-center">
+        <p class="font-serif text-lg sm:text-xl font-bold tracking-[0.14em] text-espresso">MỘC VIỆT – MỘT CHIẾC GHIM, HAI CÁCH CHẠM.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bo-suu-tap" class="max-w-6xl mx-auto px-4 py-14 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <p class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Bộ sưu tập</p>
+        <h2 class="font-serif text-3xl font-bold">3 mẫu ghim sách — 20.000đ/chiếc</h2>
+      </div>
+      <button onclick="addCombo()" class="px-4 py-2 rounded-lg bg-espresso text-cream text-sm font-semibold hover:bg-mocha transition">
+        Thêm trọn bộ 3 chiếc (50.000đ)
+      </button>
+    </div>
+
+    <div id="productGrid" class="grid md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <section id="hdsd-qr" class="bg-milk border-y border-sand py-14">
+    <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <p class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Hướng dẫn sử dụng</p>
+        <h2 class="font-serif text-3xl font-bold">Cách dùng mã QR trên mặt sau ghim</h2>
+        <ol class="space-y-3 text-sm sm:text-base text-espresso/90 list-decimal list-inside">
+          <li>Lật sang mặt sau của chiếc ghim sách bạn đang sở hữu.</li>
+          <li>Mở camera điện thoại hoặc ứng dụng quét mã QR, hướng khung quét vào ô QR in trên thẻ.</li>
+          <li>Chạm vào liên kết hiển thị để mở trang nội dung văn học đi kèm.</li>
+          <li>Nếu không quét được do ánh sáng yếu, kiểm tra Instagram <strong>@by.mocviet</strong> để được hỗ trợ.</li>
+        </ol>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button onclick="setFlipCard('tre')" class="px-3 py-2 rounded-lg border border-sand bg-cream text-sm font-medium hover:bg-sand/30">Tre xanh Việt Nam</button>
+          <button onclick="setFlipCard('deo')" class="px-3 py-2 rounded-lg border border-sand bg-cream text-sm font-medium hover:bg-sand/30">Qua Đèo Ngang</button>
+          <button onclick="setFlipCard('sen')" class="px-3 py-2 rounded-lg border border-sand bg-cream text-sm font-medium hover:bg-sand/30">Búp sen xanh</button>
+          <button onclick="toggleFlip()" class="px-3 py-2 rounded-lg bg-espresso text-cream text-sm font-semibold hover:bg-mocha">Lật mặt trước / sau</button>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="w-72 sm:w-80 h-[440px] perspective-1000 cursor-pointer" onclick="toggleFlip()">
+          <div id="flipCardInner" class="relative w-full h-full preserve-3d transition-transform duration-700">
+            <img id="flipFrontImg" src="https://github.com/KanKenKu/mocviet-assets/blob/main/trevn2.PNG?raw=true" alt="Mặt trước ghim sách" class="absolute inset-0 w-full h-full object-cover rounded-2xl border border-sand backface-hidden shadow-md" />
+            <div class="absolute inset-0 w-full h-full rounded-2xl border border-sand bg-cream backface-hidden rotate-y-180 p-5 flex flex-col justify-between shadow-md">
+              <div>
+                <div class="text-xs uppercase tracking-widest text-mocha font-semibold">Mặt sau & QR</div>
+                <div id="flipQuote" class="font-serif italic text-lg mt-2">“Tre xanh / Xanh tự bao giờ? / Chuyện ngày xưa... / có bờ tre xanh.”</div>
+              </div>
+              <div class="rounded-xl bg-milk border border-sand p-4 text-center text-sm text-mocha">
+                Quét mã QR in trực tiếp trên thẻ vật lý để xem nội dung đầy đủ.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dat-hang" class="max-w-6xl mx-auto px-4 py-14 grid lg:grid-cols-2 gap-8">
+    <div class="rounded-2xl bg-milk border border-sand p-6 space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-serif text-2xl font-bold">Đặt hàng nhanh</h2>
+        <span id="comboNote" class="text-xs font-semibold text-mocha"></span>
+      </div>
+      <div id="cartItems" class="space-y-3 text-sm"></div>
+      <div class="pt-3 border-t border-sand flex items-center justify-between font-bold text-lg">
+        <span>Tạm tính</span>
+        <span id="cartTotal">0đ</span>
+      </div>
+    </div>
+
+    <form id="orderForm" class="rounded-2xl bg-milk border border-sand p-6 space-y-4">
+      <h3 class="font-serif text-xl font-bold">Thông tin nhận đơn</h3>
+      <input id="custName" required type="text" placeholder="Họ và tên" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-sand" />
+      <input id="custIg" required type="text" placeholder="Instagram hoặc số liên hệ (VD: @ten_cua_ban)" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-sand" />
+      <input id="custAddr" required type="text" placeholder="Địa chỉ / khu vực giao hàng" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-sand" />
+      <textarea id="custNote" rows="2" placeholder="Ghi chú thêm (nếu có)" class="w-full px-4 py-2.5 rounded-lg bg-cream border border-sand"></textarea>
+      <div class="flex flex-wrap gap-3">
+        <button type="submit" class="px-5 py-3 rounded-xl bg-espresso text-cream font-semibold hover:bg-mocha transition">
+          Sao chép nội dung đơn
+        </button>
+        <a href="https://www.instagram.com/by.mocviet/" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-sand bg-cream font-semibold hover:bg-sand/30 transition">
+          Mở @by.mocviet để gửi
+        </a>
+      </div>
+      <p id="orderStatus" class="text-sm text-mocha font-medium"></p>
+    </form>
+  </section>
+
+  <section id="danh-gia" class="bg-milk border-y border-sand py-14">
+    <div class="max-w-6xl mx-auto px-4 space-y-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-xl bg-cream border border-sand p-5 space-y-2">
+          <div class="font-semibold">Minh Anh · ★★★★★</div>
+          <p class="text-sm text-mocha">Giấy dày dặn, màu Tre xanh Việt Nam đặt lên trang sách rất dịu mắt, giá 20k quá hợp lý.</p>
+        </div>
+        <div class="rounded-xl bg-cream border border-sand p-5 space-y-2">
+          <div class="font-semibold">Hoàng Nam · ★★★★★</div>
+          <p class="text-sm text-mocha">Lấy trọn bộ 3 mẫu tặng bạn, phần thơ mặt sau và cách trình bày rất có hồn.</p>
+        </div>
+        <div class="rounded-xl bg-cream border border-sand p-5 space-y-2">
+          <div class="font-semibold">Thu Hà · ★★★★★</div>
+          <p class="text-sm text-mocha">Đặt nhanh qua @by.mocviet phản hồi gọn, đóng gói sạch sẽ.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="rounded-xl bg-cream border border-sand p-6 space-y-3">
+          <h3 class="font-serif text-xl font-bold">Hỏi đáp (FAQ)</h3>
+          <p class="text-sm"><strong>Giá bán thế nào?</strong> Đồng giá 20.000đ/chiếc, trọn bộ 3 mẫu 50.000đ.</p>
+          <p class="text-sm"><strong>Chốt đơn ở đâu?</strong> Sao chép nội dung đơn ở mục Đặt hàng nhanh và nhắn trực tiếp @by.mocviet.</p>
+          <p class="text-sm"><strong>Trung tâm hỗ trợ:</strong> Mọi thắc mắc về đơn hàng hoặc mã QR vui lòng liên hệ Instagram @by.mocviet.</p>
+        </div>
+        <form id="reviewForm" class="rounded-xl bg-cream border border-sand p-6 space-y-3">
+          <h3 class="font-serif text-xl font-bold">Gửi đánh giá của bạn</h3>
+          <input id="revName" required type="text" placeholder="Tên của bạn" class="w-full px-3 py-2 rounded-lg bg-milk border border-sand text-sm" />
+          <textarea id="revText" required rows="3" placeholder="Cảm nhận về ghim sách Mộc Việt..." class="w-full px-3 py-2 rounded-lg bg-milk border border-sand text-sm"></textarea>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-espresso text-cream text-sm font-semibold hover:bg-mocha">Gửi đánh giá</button>
+          <p id="revMsg" class="text-sm text-mocha"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="phap-ly" class="max-w-6xl mx-auto px-4 py-14 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.22em] text-mocha font-semibold">Pháp lý & bản quyền</p>
+        <h2 class="font-serif text-3xl font-bold">Lưu ý pháp lý & Bảo vệ bản quyền</h2>
+      </div>
+      <button onclick="showLegalToast()" class="px-4 py-2 rounded-lg border border-sand bg-milk text-sm font-semibold hover:bg-sand/30">
+        Xem quy định sử dụng
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 text-sm">
+      <div class="rounded-xl bg-milk border border-sand p-5 space-y-2">
+        <h3 class="font-bold">Bản quyền hình ảnh & thiết kế</h3>
+        <p class="text-mocha leading-relaxed">Minh họa, bố cục và biểu trưng MV thuộc quyền sở hữu của Mộc Việt. Không sao chép, in lại hoặc khai thác thương mại trái phép theo Luật Sở hữu trí tuệ.</p>
+      </div>
+      <div class="rounded-xl bg-milk border border-sand p-5 space-y-2">
+        <h3 class="font-bold">Quyền nhân thân (Hình ảnh & giọng nói)</h3>
+        <p class="text-mocha leading-relaxed">Nghiêm cấm thu thập, giả mạo hoặc tái tạo trái phép hình ảnh cá nhân, giọng nói (kể cả bằng AI) theo Bộ luật Dân sự (Điều 32).</p>
+      </div>
+      <div class="rounded-xl bg-milk border border-sand p-5 space-y-2">
+        <h3 class="font-bold">Khai thác sản phẩm số</h3>
+        <p class="text-mocha leading-relaxed">Nội dung gắn với mã QR chỉ phục vụ trải nghiệm cá nhân; không tách tệp, bán lại hoặc gắn quảng cáo trái phép.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-milk border-t border-sand py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-3">
+        <img src="https://github.com/KanKenKu/mocviet-assets/blob/main/quality_restoration_20261203230311127.JPEG?raw=true" alt="Logo Mộc Việt" class="h-8 w-auto logo-blend" />
+        <span><strong>MỘC VIỆT</strong> — Một chiếc ghim, hai cách chạm.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#phap-ly" class="underline hover:text-mocha">Quy định pháp lý</a>
+        <a href="https://www.instagram.com/by.mocviet/" target="_blank" rel="noopener" class="underline hover:text-mocha">@by.mocviet</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-espresso text-cream px-4 py-3 text-sm shadow-lg"></div>
+
+  <script>
+    const BASE = 'https://github.com/KanKenKu/mocviet-assets/blob/main/';
+    const RAW = '?raw=true';
+    const UNIT_PRICE = 20000;
+    const COMBO_PRICE = 50000;
+    const PRODUCTS = [
+      {
+        id: 'tre',
+        name: 'Tre xanh Việt Nam',
+        author: 'Nguyễn Duy',
+        price: UNIT_PRICE,
+        quote: '“Tre xanh / Xanh tự bao giờ? / Chuyện ngày xưa... / có bờ tre xanh.”',
+        flipImg: BASE + 'trevn2.PNG' + RAW,
+        photos: [
+          BASE + 'trevn1.jpg' + RAW,
+          BASE + 'trevn2.PNG' + RAW,
+          BASE + 'trevn3.jpg' + RAW,
+          BASE + 'trevn4.jpg' + RAW
+        ]
+      },
+      {
+        id: 'deo',
+        name: 'Qua Đèo Ngang',
+        author: 'Bà Huyện Thanh Quan',
+        price: UNIT_PRICE,
+        quote: '“Dừng chân đứng lại, / trời, non, nước, / Một mảnh tình riêng, / ta với ta.”',
+        flipImg: BASE + 'quadeo2.PNG' + RAW,
+        photos: [
+          BASE + 'quadeo1.jpg' + RAW,
+          BASE + 'quadeo2.PNG' + RAW,
+          BASE + 'quadeo3.jpg' + RAW,
+          BASE + 'quadeo4.jpg' + RAW
+        ]
+      },
+      {
+        id: 'sen',
+        name: 'Búp sen xanh',
+        author: 'Sơn Tùng',
+        price: UNIT_PRICE,
+        quote: '“Mắt mù / không đáng sợ / bằng mắt sáng / mà tim mù.”',
+        flipImg: BASE + 'bupsen2.jpg' + RAW,
+        photos: [
+          BASE + 'bupsen1.jpg' + RAW,
+          BASE + 'bupsen2.jpg' + RAW,
+          BASE + 'bupsen3.jpg' + RAW,
+          BASE + 'bupsen4.jpg' + RAW
+        ]
+      }
+    ];
+
+    const cart = { tre: 0, deo: 0, sen: 0 };
+    const activePhotoIdx = { tre: 0, deo: 0, sen: 0 };
+    let isFlipped = false;
+
+    function getCartSummary() {
+      const totalQty = PRODUCTS.reduce((s, p) => s + cart[p.id], 0);
+      const combos = Math.min(cart.tre, cart.deo, cart.sen);
+      const extraQty = totalQty - combos * 3;
+      const totalMoney = combos * COMBO_PRICE + extraQty * UNIT_PRICE;
+      return { totalQty, combos, extraQty, totalMoney };
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = PRODUCTS.map(p => {
+        const idx = activePhotoIdx[p.id];
+        return `
+          <article class="rounded-2xl bg-milk border border-sand overflow-hidden flex flex-col">
+            <img id="img-${p.id}" src="${p.photos[idx]}" alt="${p.name}" class="w-full h-64 object-cover bg-cream" />
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-serif text-xl font-bold">${p.name}</h3>
+                  <span class="font-semibold text-mocha">20.000đ</span>
+                </div>
+                <p class="text-xs text-mocha">${p.author}</p>
+                <p class="text-sm italic text-espresso/90">${p.quote}</p>
+                <div class="flex gap-1.5 pt-1">
+                  ${[0,1,2,3].map(i => `
+                    <button type="button" onclick="switchPhoto('${p.id}', ${i})" class="px-2.5 py-1 rounded text-xs border ${i === idx ? 'bg-espresso text-cream border-espresso' : 'bg-cream border-sand'}">
+                      Ảnh ${i + 1}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <button type="button" onclick="addToCart('${p.id}')" class="w-full py-2.5 rounded-xl bg-espresso text-cream text-sm font-semibold hover:bg-mocha transition">
+                Thêm vào đơn
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function switchPhoto(id, idx) {
+      activePhotoIdx[id] = idx;
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      cart[id] += 1;
+      renderCart();
+      showToast('Đã thêm 1 chiếc vào đơn.');
+    }
+
+    function addCombo() {
+      cart.tre += 1;
+      cart.deo += 1;
+      cart.sen += 1;
+      renderCart();
+      showToast('Đã thêm trọn bộ 3 mẫu (50.000đ).');
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = Math.max(0, cart[id] + delta);
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      box.innerHTML = PRODUCTS.map(p => {
+        const q = cart[p.id];
+        return `
+          <div class="flex items-center justify-between gap-2 bg-cream border border-sand rounded-lg px-3 py-2">
+            <span>${p.name} (20k)</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeQty('${p.id}', -1)" class="w-6 h-6 rounded border border-sand">-</button>
+              <span class="w-5 text-center font-semibold">${q}</span>
+              <button type="button" onclick="changeQty('${p.id}', 1)" class="w-6 h-6 rounded border border-sand">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const { totalQty, combos, extraQty, totalMoney } = getCartSummary();
+      document.getElementById('headerCartCount').textContent = totalQty;
+      document.getElementById('comboNote').textContent =
+        combos > 0 ? `Áp dụng ${combos} combo (50k/bộ)${extraQty > 0 ? ` + ${extraQty} lẻ` : ''}` : '';
+      document.getElementById('cartTotal').textContent = totalMoney.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function setFlipCard(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      document.getElementById('flipFrontImg').src = p.flipImg;
+      document.getElementById('flipQuote').textContent = p.quote;
+    }
+
+    function toggleFlip() {
+      isFlipped = !isFlipped;
+      document.getElementById('flipCardInner').classList.toggle('rotate-y-180', isFlipped);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 3500);
+    }
+
+    function showLegalToast() {
+      showToast('Không sao chép/in lại thiết kế (Luật SHTT) & không giả mạo hình ảnh/giọng nói (BLDS Điều 32).');
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const lines = PRODUCTS.filter(p => cart[p.id] > 0).map(p => `- ${p.name}: ${cart[p.id]}`);
+      const { combos, extraQty, totalMoney } = getCartSummary();
+      const summary = [
+        'ĐƠN MỘC VIỆT (@by.mocviet)',
+        'Khách: ' + document.getElementById('custName').value.trim(),
+        'Liên hệ: ' + document.getElementById('custIg').value.trim(),
+        'Địa chỉ: ' + document.getElementById('custAddr').value.trim(),
+        lines.length ? lines.join('\n') : '- Chưa chọn mẫu',
+        combos > 0 ? `Combo áp dụng: ${combos} bộ (50.000đ/bộ)${extraQty > 0 ? `, lẻ: ${extraQty} chiếc` : ''}` : null,
+        'Tổng: ' + totalMoney.toLocaleString('vi-VN') + 'đ',
+        'Ghi chú: ' + (document.getElementById('custNote').value.trim() || 'Không')
+      ].filter(Boolean).join('\n');
+      navigator.clipboard?.writeText(summary);
+      document.getElementById('orderStatus').textContent = 'Đã sao chép nội dung đơn. Hãy dán vào tin nhắn Instagram @by.mocviet.';
+      showToast('Đã sao chép đơn hàng.');
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('revMsg').textContent = 'Cảm ơn ' + document.getElementById('revName').value.trim() + ' đã gửi đánh giá cho Mộc Việt.';
+      e.target.reset();
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
